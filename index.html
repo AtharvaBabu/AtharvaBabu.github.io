@@ -12,12 +12,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131318'/%3E%3Cpath d='M4 7C12 7 11 13 15 13S22 8 28 5V27C22 24 19 19 15 19S12 25 4 25Z' fill='%23a98bf5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
 tailwind.config = { theme: { extend: {
   colors: { night:'#131318', panel:'#1a1a21', line:'#2e2d38', ink:'#eeecf3', dim:'#a5a2b3', violet:'#b39af8', deep:'#6d4fc4', copper:'#d9905f' },
-  fontFamily: { sans:['Inter','system-ui','sans-serif'], mono:['"JetBrains Mono"','ui-monospace','monospace'] }
+  fontFamily: { display:['"Saira Extra Condensed"','Impact','sans-serif'], sans:['Inter','system-ui','sans-serif'], mono:['"JetBrains Mono"','ui-monospace','monospace'] }
 } } };
 </script>
 <style>
@@ -26,6 +26,24 @@ tailwind.config = { theme: { extend: {
   ::selection { background:#6d4fc4; color:#fff; }
   :focus-visible { outline:2px solid #b39af8; outline-offset:3px; }
   h1,h2,h3 { text-wrap:balance; }
+
+  .hero { position:relative; overflow:hidden; min-height:calc(100svh - 3.6rem); display:flex; align-items:flex-end; isolation:isolate; }
+  .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:45% 80%; z-index:-2; filter:saturate(1.3) brightness(1.15); }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top,#131318 3%,rgba(19,19,24,.8) 26%,rgba(40,24,90,.22) 56%,rgba(30,18,70,.3)); }
+  .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to right,rgba(19,19,24,.3),transparent 40%); }
+  #trail { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:screen; }
+  .hero-in { position:relative; width:100%; padding:6rem 1.25rem 2rem; text-shadow:0 1px 12px rgba(19,19,24,.7); }
+  .hero-in a, .hero-in button { text-shadow:none; }
+  .hero h1 { font-family:"Saira Extra Condensed",Impact,sans-serif; font-weight:800; text-transform:uppercase; line-height:.78; font-size:32.5vw; letter-spacing:-.01em; margin:.16em 0 .18em -.02em; text-shadow:none; }
+  .hero h1 span { display:block; }
+  .outline-name { color:transparent; -webkit-text-stroke:2px #b39af8; }
+  @media (max-width:767px) { .hero video { height:66%; object-position:38% 50%; -webkit-mask-image:linear-gradient(#000 65%,transparent); mask-image:linear-gradient(#000 65%,transparent); } }
+  @media (min-width:768px) {
+    .hero-in { padding:8rem 2.5rem 2.25rem; }
+    .hero h1 { font-size:min(20vw,62svh); white-space:nowrap; }
+    .hero h1 span { display:inline; }
+    .outline-name { -webkit-text-stroke-width:3px; }
+  }
 
   #probe { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:crosshair; touch-action:pan-y; }
   .nozzle:focus-within { outline:2px solid #b39af8; outline-offset:3px; }
@@ -48,7 +66,9 @@ tailwind.config = { theme: { extend: {
   .missing { display:grid; place-items:center; width:100%; height:100%; min-height:12rem; color:#a5a2b3; font:400 .8rem "JetBrains Mono",monospace;
     background:repeating-linear-gradient(135deg,#1f1e27 0 10px,#24232d 10px 20px); }
 
-  .missing ~ span { display:none; }
+  .missing ~ span, .thumb:has(.missing) { display:none; }
+  .contain .thumb { background:#fff; }
+  .contain .thumb img { object-fit:contain; padding:0 1.5rem; filter:none; }
 
   .filter[aria-pressed="true"] { background:#b39af8; border-color:#b39af8; color:#131318; }
 
@@ -69,33 +89,40 @@ tailwind.config = { theme: { extend: {
 
 <header class="sticky top-0 z-40 border-b border-line bg-night">
   <nav aria-label="Main" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 md:px-8">
-    <a href="#top" class="py-4 font-semibold tracking-tight">Atharva Babu</a>
+    <a href="#top" class="py-3 font-display text-2xl font-extrabold uppercase">Atharva Babu</a>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu" class="border border-line px-3 py-1.5 text-sm md:hidden">Menu</button>
     <div id="menu" class="hidden w-full flex-col border-t border-line py-2 text-sm text-dim md:flex md:w-auto md:flex-row md:gap-7 md:border-0 md:py-0">
       <a class="py-2.5 hover:text-violet" href="#about">About</a>
       <a class="py-2.5 hover:text-violet" href="#experience">Experience</a>
       <a class="py-2.5 hover:text-violet" href="#projects">Projects</a>
       <a class="py-2.5 hover:text-violet" href="#skills">Skills</a>
+      <a class="py-2.5 hover:text-violet" href="#interests">Interests</a>
       <a class="py-2.5 hover:text-violet" href="#contact">Contact</a>
     </div>
   </nav>
 </header>
 
 <main id="main">
-<section id="top" class="mx-auto max-w-6xl px-5 pt-12 md:px-8 md:pt-16">
-  <div class="grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-12">
-    <h1 class="text-6xl font-bold leading-[.92] tracking-tighter sm:text-7xl lg:text-8xl">Atharva<br><span class="text-violet">Babu</span></h1>
-    <div>
-      <p class="text-lg leading-relaxed">I design and analyze liquid rocket engine hardware: injectors, chambers, nozzles, and the structures that hold them.</p>
-      <p class="mt-3 text-dim">Aerospace Engineering at The Ohio State University. Propulsion, CFD and structures.</p>
-      <div class="mt-5 flex flex-wrap gap-3 text-sm font-medium">
-        <a href="#projects" class="bg-violet px-4 py-2.5 text-base text-[#131318] hover:bg-ink">See projects</a>
-        <a href="mailto:Atharvab246@gmail.com" class="border border-line px-4 py-2.5 text-base text-ink hover:border-violet hover:text-violet">Email me</a>
+<section id="top" class="hero">
+  <video id="fire" muted loop playsinline preload="auto" poster="assets/media/hotfire_poster.jpg" src="assets/media/hotfire.mp4" aria-label="Static hot-fire of a small liquid rocket engine on an outdoor test stand"></video>
+  <canvas id="trail" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="max-w-md text-lg font-medium leading-snug md:text-xl">I design and analyze liquid rocket engine hardware: injectors, chambers, nozzles, and the structures that hold them.</p>
+    <h1><span>Atharva</span> <span class="outline-name">Babu</span></h1>
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+      <div class="flex flex-wrap gap-3 font-medium">
+        <a href="#projects" class="bg-violet px-5 py-3 text-night hover:bg-ink">See projects</a>
+        <a href="mailto:Atharvab246@gmail.com" class="border border-ink/40 px-5 py-3 hover:border-violet hover:text-violet">Email me</a>
+      </div>
+      <div class="flex items-center gap-4 text-sm text-ink/80">
+        <p>BSLI hot-fire of Valkyrie, March 2026. Video: <a class="underline underline-offset-2 hover:text-violet" href="https://www.instagram.com/buckeye_sli/" target="_blank" rel="noopener">@buckeye_sli</a></p>
+        <button id="pause" class="shrink-0 border border-ink/40 px-3 py-1.5 hover:border-violet">Pause</button>
       </div>
     </div>
   </div>
+</section>
 
-  <figure class="mt-10 border border-line bg-panel">
+<section aria-label="Nozzle flow and current status" class="mx-auto max-w-6xl px-5 pt-6 md:px-8">  <figure class="mt-4 border border-line bg-panel">
     <div class="nozzle relative h-56 md:h-72">
       <canvas id="flow" class="h-full w-full" aria-hidden="true"></canvas>
       <input id="probe" type="range" min="0" max="200" value="90" aria-label="Axial station along the nozzle">
@@ -122,14 +149,13 @@ tailwind.config = { theme: { extend: {
   <div class="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-14">
     <figure>
       <div class="aspect-[4/5] overflow-hidden border border-line">
-        <img src="assets/media/IMG_7587.jpeg" data-fallback alt="Metal thrust chamber with a bolted flange, threaded instrumentation bosses and a ribbed throat, standing on a lab desk" class="h-full w-full object-cover">
+        <img src="assets/media/atharva_osu.jpg" data-fallback alt="Atharva smiling and pointing at The Ohio State University sign on a snowy day" class="h-full w-full object-cover">
       </div>
-      <figcaption class="mt-2 text-sm text-dim">Thrust chamber hardware on the bench.</figcaption>
     </figure>
     <div>
-      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">About</h2>
+      <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">About</h2>
       <p class="mt-5 max-w-prose text-lg leading-relaxed">I lead thrust chamber assembly work on Ohio State's liquid rocketry team and work on 3D-printed engines as a propulsion manufacturing intern. I like the part of the job where the cycle analysis, the CFD and the machine shop all have to agree.</p>
-      <p class="mt-4 max-w-prose leading-relaxed text-dim">Outside the lab I'm a Resident Advisor for 46 residents in Park-Stradley Hall, compete with the Ohio State Fusion dance team, play club volleyball, and make content for about 10,000 followers.</p>
+      <p class="mt-4 max-w-prose leading-relaxed text-dim">Outside the lab I'm a Resident Advisor for 46 residents in Park-Stradley Hall, dance on a national-circuit team, make TikToks, and play club volleyball.</p>
       <dl class="mt-8 divide-y divide-line border-y border-line">
         <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">Degree</dt><dd>B.S. Aerospace Engineering, minor in Astrophysics and Astronomy</dd></div>
         <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">Graduation</dt><dd>Expected May 2028</dd></div>
@@ -141,7 +167,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <section id="experience" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
-  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Experience</h2>
+  <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Experience</h2>
   <ol class="mt-8 divide-y divide-line border-y border-line">
     <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
       <div><h3 class="text-xl font-semibold">Bedrock Aerospace</h3><p class="mt-1">Propulsion Manufacturing Engineering Intern</p><p class="mt-2 font-mono text-sm text-dim">Oct 2026 to present, remote</p></div>
@@ -151,7 +177,7 @@ tailwind.config = { theme: { extend: {
       </ul>
     </li>
     <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
-      <div><h3 class="text-xl font-semibold">Buckeye Space Launch Initiative</h3><p class="mt-1">Propulsion Lead, Thrust Chamber Assembly</p><p class="mt-2 font-mono text-sm text-dim">Jan 2026 to present, Columbus, OH</p></div>
+      <div><h3 class="text-xl font-semibold">Buckeye Space Launch Initiative</h3><p class="mt-1">Propulsion Lead, Thrust Chamber Assembly</p><p class="mt-2 font-mono text-sm text-dim">Jan 2026 to present, Columbus, OH</p><figure class="mt-6 max-w-64"><img src="assets/media/IMG_7587.jpeg" data-fallback loading="lazy" alt="Metal thrust chamber with a bolted flange, threaded bosses and a ribbed throat, standing on a lab desk" class="aspect-square w-full border border-line object-cover"><figcaption class="mt-2 text-sm text-dim">Thrust chamber hardware on the bench.</figcaption></figure></div>
       <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
         <li>Lead thrust chamber assembly design: coaxial swirl injectors, manifold dome, faceplate and nozzle, in aluminum, GRCop-42 and Inconel 718 with a YSZ coating.</li>
         <li>Supported waterflow testing and a 3,000 lbf hot-fire.</li>
@@ -177,7 +203,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <section id="projects" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
-  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Projects</h2>
+  <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Projects</h2>
   <p class="mt-4 max-w-prose leading-relaxed text-dim">Completed work comes first. Entries marked <span class="text-copper">Concept study</span> are design proposals: their numbers are targets and assumptions, not results, and their images are illustrations.</p>
   <div id="filters" role="group" aria-label="Filter projects by category" class="mt-7 flex flex-wrap gap-2 text-sm"></div>
   <p id="count" role="status" class="sr-only"></p>
@@ -186,7 +212,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <section id="skills" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
-  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Skills</h2>
+  <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Skills</h2>
   <dl class="mt-8 divide-y divide-line border-y border-line leading-relaxed">
     <div class="grid gap-2 py-5 md:grid-cols-[2fr_3fr] md:gap-14"><dt class="font-semibold">Simulation and analysis</dt><dd class="text-dim">Ansys Fluent, CFX and Mechanical, OpenFOAM, NX Nastran, Rocket Propulsion Analysis (RPA), MATLAB, Simulink</dd></div>
     <div class="grid gap-2 py-5 md:grid-cols-[2fr_3fr] md:gap-14"><dt class="font-semibold">CAD and drawings</dt><dd class="text-dim">SolidWorks, Siemens NX, CATIA, PTC Creo, AutoCAD, Onshape, Fusion 360, GD&amp;T</dd></div>
@@ -195,8 +221,32 @@ tailwind.config = { theme: { extend: {
   </dl>
 </section>
 
+<section id="interests" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
+  <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Interests</h2>
+  <div class="mt-8 grid gap-4 lg:grid-cols-[3fr_2fr]">
+    <article class="border border-line bg-panel">
+      <iframe class="aspect-video w-full" loading="lazy" src="https://www.youtube-nocookie.com/embed/vPOgoK-45Po" title="OSU Origins performing at ATL Tamasha 2026" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="p-5 md:p-6">
+        <h3 class="font-display text-4xl font-bold uppercase leading-none">Dance</h3>
+        <p class="mt-3 max-w-prose leading-relaxed text-dim">I dance with OSU Origins, Ohio State's Bollywood-fusion team, and run its social media. The team won the Legends national championship in 2025 and placed third at ATL Tamasha in 2026, shown here.</p>
+      </div>
+    </article>
+    <article class="flex flex-col justify-between gap-10 bg-deep p-5 md:p-6">
+      <div>
+        <h3 class="font-display text-4xl font-bold uppercase leading-none">TikTok</h3>
+        <p class="mt-3 leading-relaxed">I make videos about engineering school, the internship hunt and student life as Baboob.</p>
+      </div>
+      <dl class="space-y-6">
+        <div class="flex flex-col-reverse"><dt>views on my top video</dt><dd class="font-display text-8xl font-extrabold leading-[.85]">16.8M</dd></div>
+        <div class="flex flex-col-reverse"><dt>total likes</dt><dd class="font-display text-8xl font-extrabold leading-[.85]">5.2M</dd></div>
+      </dl>
+      <a class="self-start bg-night px-5 py-3 font-medium hover:bg-ink hover:text-night" href="https://www.tiktok.com/@baboob.media" target="_blank" rel="noopener">Watch @baboob.media</a>
+    </article>
+  </div>
+</section>
+
 <section id="contact" class="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Contact</h2>
+  <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Contact</h2>
   <p class="mt-4 max-w-prose text-dim">Hiring for propulsion, CFD or structures, or want to talk through a project? Email is best.</p>
   <a href="mailto:Atharvab246@gmail.com" class="mt-6 inline-block break-all text-2xl font-semibold tracking-tight text-violet underline decoration-deep underline-offset-8 hover:decoration-violet sm:text-4xl">Atharvab246@gmail.com</a>
   <div class="mt-8 flex gap-6">
@@ -225,7 +275,7 @@ const MEDIA = 'assets/media/';
 const PROJECTS = [
   { title:'Auranos 16-Element Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
     tools:['SolidWorks','MATLAB','Ansys CFD','RPA'],
-    kpis:[['16','elements'],['Inconel 718','material'],['4.7 MPa','pressure drop'],['−18%','material and manufacturing cost']],
+    kpis:[['−18%','material and manufacturing cost'],['16','elements'],['Inconel 718','material'],['4.7 MPa','pressure drop']],
     summary:'Injector array for an oxygen-rich staged-combustion kerolox engine, with orifices sized against RPA cycle targets and checked in CFD for film cooling coverage and pressure drop.',
     method:['Sized orifices against RPA cycle targets for a 4.7 MPa injector pressure drop with swirl and propellant mixing.',
       'Built a MATLAB flow solver to map injector requirements across a 4.5 to 10 MPa chamber pressure range.',
@@ -264,7 +314,7 @@ const PROJECTS = [
     limits:'Static beam model with idealized rigid joints. No weld or joint compliance, and no dynamic loading.',
     media:[['fsae_spaceframe_fea.png','Axial and bending stress under 200 N·m torsion'],['fsae_displacement.png','Vertical displacement, deformation exaggerated'],['fsae_weldment.png','40-member weldment frame']] },
 
-  { title:'NACA 2412 Vortex-Lattice Solver', cats:['CFD / FEA','ML / Software'],
+  { title:'NACA 2412 Vortex-Lattice Solver', cats:['CFD / FEA','ML / Software'], layout:'wide', fit:'contain',
     tools:['Python','NumPy','Matplotlib'],
     kpis:[['6.28/rad','lift slope, within 0.1% of 2π'],['−2.06°','zero-lift angle'],['2.05×10⁶','Reynolds number']],
     summary:'Airfoil solver written from scratch in Python and validated against thin-airfoil theory.',
@@ -273,9 +323,9 @@ const PROJECTS = [
       'Solved for panel circulation, then lift by Kutta-Joukowski and the chordwise loading.',
       'Estimated profile drag (Cd₀ = 0.0051) with a flat-plate and form-factor build-up.'],
     limits:'Potential-flow theory with no stall or separation model. Profile drag is an empirical estimate, not a boundary-layer solve.',
-    media:[['naca2412_vlm_plots.png','Lift coefficient vs. angle of attack'],['naca2412_loading.png','Loading distribution at α = 5°'],['naca2412_profile.png','NACA 2412 section']] },
+    media:[['naca2412_profile.png','NACA 2412 section'],['naca2412_vlm_plots.png','Lift coefficient vs. angle of attack'],['naca2412_loading.png','Loading distribution at α = 5°']] },
 
-  { title:'Helical Regenerative Cooling Channels for Auranos', cats:['Propulsion','CFD / FEA'], concept:true, layout:'split',
+  { title:'Helical Regenerative Cooling Channels for Auranos', cats:['Propulsion','CFD / FEA'], concept:true,
     tools:['Ansys Fluent (CHT)','GRCop-42','MATLAB','Python'],
     kpis:[['72','helical channels'],['< 920 K','wall temperature limit'],['< 6.8%','pressure drop budget'],['12.4 kg/s','assumed coolant flow']],
     summary:'Proposed conjugate heat transfer study comparing straight axial channels with variable-aspect-ratio helical channels in a GRCop-42 liner.',
@@ -284,7 +334,7 @@ const PROJECTS = [
       'Track coolant-side wall temperature for boiling and coking margin at the throat.',
       'Reject any layout over 920 K at the wall or over the 6.8% pressure drop budget.'],
     limits:"The 12.4 kg/s coolant flow is an uprated case. It exceeds the engine's current 9.02 kg/s total chamber flow, so channel sizing would need rescaling for today's operating point.",
-    media:[['auranos_regen_cfd.jpg','Cooling channel cutaway']] },
+    media:[] },
 
   { title:'Injector Dome and Bolted Flange Thermo-Structural FEA', cats:['CFD / FEA','Structures'], concept:true,
     tools:['Ansys Mechanical','Inconel 718'],
@@ -336,14 +386,14 @@ $('#filters').innerHTML = list(CATS, c => `<button class="filter border border-l
 
 $('#grid').innerHTML = list(PROJECTS, (p, i) => {
   p.i = i;
-  return `<article class="card ${p.layout || ''}" data-i="${i}">
+  return `<article class="card ${p.layout || ''} ${p.fit || ''}" data-i="${i}">
     <div class="thumb">${p.media[0] ? `<img data-fallback loading="lazy" src="${MEDIA + p.media[0][0]}" alt="">` : missing}
       ${p.concept && p.media[0] ? '<span class="absolute bottom-2 left-2 bg-night px-2 py-1 text-xs text-copper">Illustration</span>' : ''}</div>
     <div class="flex flex-1 flex-col p-5">
       <p class="text-sm text-dim">${p.concept ? badge + ', ' : ''}${p.cats.join(', ')}</p>
-      <h3 class="mt-2 text-xl font-semibold leading-snug tracking-tight"><button class="open text-left">${p.title}</button></h3>
+      <h3 class="mt-2 font-display text-3xl font-bold uppercase leading-[.95]"><button class="open text-left">${p.title}</button></h3>
       <p class="mt-3 text-sm leading-relaxed text-dim">${p.summary}</p>
-      <ul class="mt-auto flex flex-wrap gap-2 pt-5 font-mono text-xs">${list(p.kpis.slice(0, 3), k => `<li class="border border-line px-2 py-1"><span class="${p.concept ? 'text-copper' : 'text-violet'}">${k[0]}</span> ${k[1]}</li>`)}</ul>
+      <p class="mt-auto pt-6"><span class="block font-display text-6xl font-extrabold leading-[.85] ${p.concept ? 'text-copper' : 'text-violet'}">${p.kpis[0][0]}</span><span class="mt-2 block text-sm">${p.kpis[0][1]}</span></p>
     </div></article>`;
 });
 
@@ -367,7 +417,7 @@ $('#grid').addEventListener('click', e => {
   const h = t => `<h3 class="mt-10 text-lg font-semibold">${t}</h3>`;
   $('#d-cats').innerHTML = (p.concept ? badge + ', ' : '') + p.cats.join(', ');
   $('#d-body').innerHTML = `
-    <h2 id="d-title" class="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">${p.title}</h2>
+    <h2 id="d-title" class="font-display text-5xl font-extrabold uppercase leading-[.9] md:text-6xl">${p.title}</h2>
     <p class="mt-4 max-w-prose text-lg leading-relaxed">${p.summary}</p>
     ${p.concept ? '<p class="mt-5 border border-copper/50 px-4 py-3 text-sm leading-relaxed">This is a design proposal. The numbers are targets and assumptions, not simulation or test results.</p>' : ''}
     <dl class="mt-7 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-${p.kpis.length}">${list(p.kpis, (k, i) => `<div class="flex flex-col-reverse justify-end bg-panel p-4 ${p.kpis.length === 3 && i === 2 ? 'col-span-2 sm:col-span-1' : ''}"><dt class="mt-1 text-sm text-dim">${k[1]}</dt><dd class="font-mono ${p.concept ? 'text-copper' : 'text-violet'}">${k[0]}</dd></div>`)}</dl>
@@ -387,6 +437,36 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 const setMenu = open => { $('#menu').classList.toggle('hidden', !open); $('#menu').classList.toggle('flex', open); $('#menuBtn').setAttribute('aria-expanded', open); };
 $('#menuBtn').addEventListener('click', () => setMenu($('#menu').classList.contains('hidden')));
 $('#menu').addEventListener('click', e => { if (e.target.matches('a')) setMenu(false); });
+
+/* ---------- Hero: hot-fire video and cursor exhaust trail ---------- */
+{
+  const hero = $('#top'), fire = $('#fire'), tv = $('#trail'), tc = tv.getContext('2d'), btn = $('#pause');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let puffs = [], w, h, live = false, paused = calm.matches, seen = true;
+  const fit = () => { w = tv.width = tv.clientWidth; h = tv.height = tv.clientHeight; };
+  new ResizeObserver(fit).observe(tv); fit();
+  const loop = () => {
+    tc.clearRect(0, 0, w, h);
+    puffs = puffs.filter(p => (p.life -= .016) > 0);
+    for (const p of puffs) {
+      p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy += (Math.random() - .5) * .25; p.r += .55;
+      const g = tc.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r), a = p.life * p.life * .5;
+      g.addColorStop(0, `hsla(${p.life > .75 ? 28 : 262} 90% ${p.life > .75 ? 70 : 62}% / ${a})`); g.addColorStop(1, 'hsla(262 90% 50% / 0)');
+      tc.fillStyle = g; tc.beginPath(); tc.arc(p.x, p.y, p.r, 0, 7); tc.fill();
+    }
+    (live = puffs.length > 0) && requestAnimationFrame(loop);
+  };
+  hero.addEventListener('pointermove', e => {
+    if (paused) return;
+    const b = tv.getBoundingClientRect();
+    for (let i = 0; i < 3 && puffs.length < 220; i++) puffs.push({ x:e.clientX - b.left, y:e.clientY - b.top, vx:-5 - Math.random() * 5, vy:(Math.random() - .5) * 1.6, r:4 + Math.random() * 5, life:1 });
+    if (!live) { live = true; requestAnimationFrame(loop); }
+  });
+  const sync = () => { paused || !seen ? fire.pause() : fire.play().catch(() => {}); btn.textContent = paused ? 'Play hot-fire' : 'Pause'; btn.classList.toggle('bg-violet', paused); btn.classList.toggle('text-night', paused); };
+  btn.addEventListener('click', () => { paused = !paused; sync(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(hero);
+  sync();
+}
 
 /* ---------- Clock ---------- */
 const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-US', { timeZone:'America/New_York', hour12:false, timeZoneName:'short' });

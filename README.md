@@ -11,7 +11,7 @@ Still to add:
 - `injector_dome_fea.jpg`
 - `buckeye_cf_chassis.jpg`
 
-Everything else is already there. Before adding phone photos, strip their location data.
+Concept study cards stay text-only until they have an image in their `media` list. Everything else is already there. Before adding phone photos, strip their location data.
 
 To edit a project, change its entry in the `PROJECTS` array in `index.html`. `concept: true` marks design proposals; remove it only when the analysis has been run and the numbers are real results.
 
