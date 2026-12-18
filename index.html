@@ -115,26 +115,28 @@ tailwind.config = { theme: { extend: {
         <a href="mailto:Atharvab246@gmail.com" class="border border-ink/40 px-5 py-3 hover:border-violet hover:text-violet">Email me</a>
       </div>
       <div class="flex items-center gap-4 text-sm text-ink/80">
-        <p class="max-w-sm">Shown: hot-fire of Valkyrie, another BSLI engine, March 2026. My engine is Auranos. Video: <a class="underline underline-offset-2 hover:text-violet" href="https://www.instagram.com/buckeye_sli/" target="_blank" rel="noopener">@buckeye_sli</a></p>
         <button id="pause" class="shrink-0 border border-ink/40 px-3 py-1.5 hover:border-violet">Pause</button>
       </div>
     </div>
   </div>
 </section>
 
-<section aria-label="Nozzle flow and current status" class="mx-auto max-w-6xl px-5 pt-6 md:px-8">  <figure class="mt-4 border border-line bg-panel">
-    <div class="nozzle relative h-56 md:h-72">
+<section aria-label="Auranos nozzle and current status" class="mx-auto max-w-6xl px-5 pt-6 md:px-8">
+  <figure class="mt-4 border border-line bg-panel">
+    <h2 class="border-b border-line px-4 py-3 font-display text-2xl font-extrabold uppercase">Auranos 2D Interactive Nozzle</h2>
+    <div class="nozzle relative h-52 sm:h-80 md:h-[27rem]">
       <canvas id="flow" class="h-full w-full" aria-hidden="true"></canvas>
-      <input id="probe" type="range" min="0" max="200" value="90" aria-label="Axial station along the nozzle">
+      <input id="probe" type="range" min="0" max="200" value="90" aria-label="Axial station along the Auranos nozzle">
     </div>
-    <dl class="grid grid-cols-2 border-t border-line font-mono text-sm sm:grid-cols-5">
+    <dl class="grid grid-cols-2 border-t border-line font-mono text-sm sm:grid-cols-3 lg:grid-cols-6">
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Station</dt><dd id="r-st"></dd></div>
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Area ratio A/A*</dt><dd id="r-a"></dd></div>
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Mach</dt><dd id="r-m" class="text-violet"></dd></div>
-      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">T/T₀</dt><dd id="r-t"></dd></div>
-      <div class="px-4 py-3"><dt class="text-xs text-dim">p/p₀</dt><dd id="r-p"></dd></div>
+      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Gas speed</dt><dd id="r-v"></dd></div>
+      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Pressure</dt><dd id="r-p"></dd></div>
+      <div class="px-4 py-3"><dt class="text-xs text-dim">T/T₀</dt><dd id="r-t"></dd></div>
     </dl>
-    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Solved live with quasi-1D isentropic relations, γ = 1.20, on a generic contour.</figcaption>
+    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Wall contour from the Auranos CAD, drawn to scale. Solved live with ideal quasi-1D isentropic relations at 4.8 MPa chamber pressure and 9.02 kg/s, γ = 1.20 assumed.</figcaption>
   </figure>
 
   <dl class="mt-4 grid border border-line text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -442,7 +444,7 @@ $('#menu').addEventListener('click', e => { if (e.target.matches('a')) setMenu(f
 {
   const hero = $('#top'), fire = $('#fire'), tv = $('#trail'), tc = tv.getContext('2d'), btn = $('#pause');
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  let puffs = [], w, h, live = false, paused = calm.matches, seen = true;
+  let puffs = [], w, h, live = false, paused = false, seen = true;
   const fit = () => { w = tv.width = tv.clientWidth; h = tv.height = tv.clientHeight; };
   new ResizeObserver(fit).observe(tv); fit();
   const loop = () => {
@@ -473,59 +475,74 @@ const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-U
 tick(); setInterval(tick, 1000);
 
 /* ---------- Nozzle: quasi-1D isentropic flow ---------- */
-const G = 1.2, N = 200, THROAT = .45;
-const radius = x => x < .22 ? 2.2 : x < THROAT ? 1.6 + .6 * Math.cos(Math.PI * (x - .22) / (THROAT - .22)) : 1 + 2 * (1 - (1 - (x - THROAT) / (1 - THROAT)) ** 1.8);
+// Auranos inner wall radius in inches, 201 even stations from injector face to exit, sampled from the CAD spline
+const WALL = [2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.904,2.899,2.892,2.883,2.870,2.855,2.838,2.817,2.794,2.767,2.737,2.704,2.667,2.627,2.582,2.532,2.477,2.417,2.351,2.285,2.218,2.152,2.085,2.019,1.953,1.887,1.822,1.764,1.710,1.660,1.616,1.574,1.537,1.502,1.471,1.442,1.417,1.394,1.374,1.356,1.341,1.329,1.318,1.310,1.304,1.301,1.299,1.304,1.317,1.339,1.371,1.402,1.434,1.465,1.496,1.527,1.557,1.588,1.618,1.649,1.678,1.708,1.738,1.767,1.796,1.826,1.854,1.883,1.912,1.940,1.968,1.996,2.024,2.052,2.079,2.107,2.134,2.161,2.187,2.214,2.240,2.267,2.293,2.319,2.345,2.370,2.396,2.421,2.446,2.471,2.496,2.520,2.545,2.569,2.593,2.617,2.640,2.664,2.687,2.710,2.733,2.756,2.779,2.801,2.824,2.846,2.868,2.890,2.911,2.933,2.954,2.975,2.996,3.017,3.038,3.058,3.079,3.099,3.119,3.139,3.158,3.178,3.197,3.216,3.235,3.254,3.273,3.292,3.310,3.328,3.346,3.364,3.382,3.399,3.417,3.434,3.451];
+const G = 1.2, N = 200, IT = 110, LEN = 13.245, RT = WALL[IT], PC = 4.8e6, MDOT = 9.02;
+const CSTAR = PC * Math.PI * (RT * .0254) ** 2 / MDOT;                                  // m/s, from chamber pressure, throat and mass flow
+const A0 = CSTAR * G * (2 / (G + 1)) ** ((G + 1) / (2 * (G - 1)));                      // stagnation speed of sound
 const areaRatio = M => (2 / (G + 1) * (1 + (G - 1) / 2 * M * M)) ** ((G + 1) / (2 * (G - 1))) / M;
 const ST = Array.from({ length: N + 1 }, (_, i) => {
-  const x = i / N, A = radius(x) ** 2;
-  let lo = x < THROAT ? 1e-3 : 1, hi = x < THROAT ? 1 : 10;
-  for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; (areaRatio(m) > A) === (x < THROAT) ? lo = m : hi = m; }
-  const M = A < 1.0001 ? 1 : (lo + hi) / 2, T = 1 / (1 + (G - 1) / 2 * M * M);
+  const x = i / N, A = (WALL[i] / RT) ** 2;
+  let lo = i < IT ? 1e-3 : 1, hi = i < IT ? 1 : 10;
+  for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; (areaRatio(m) > A) === (i < IT) ? lo = m : hi = m; }
+  const M = i === IT ? 1 : (lo + hi) / 2, T = 1 / (1 + (G - 1) / 2 * M * M);
   return { x, A, M, T, p: T ** (G / (G - 1)), v: M * Math.sqrt(T) };
 });
 const at = x => ST[Math.max(0, Math.min(N, Math.round(x * N)))];
 
 const cv = $('#flow'), cx = cv.getContext('2d'), probe = $('#probe');
 const still = matchMedia('(prefers-reduced-motion:reduce)');
-let W, H, visible = true, running = false;
-const parts = Array.from({ length: 130 }, () => ({ x: Math.random(), s: Math.random() * 1.84 - .92 }));
-const Y = (x, s) => H / 2 + s * radius(x) * H * .145;
+let W, H, K, X0, END, visible = true, running = false;   // K = px per inch, END = right edge in nozzle lengths
+const seed = () => Math.random() * 1.84 - .92;
+const parts = Array.from({ length: 210 }, () => ({ x: Math.random() * 1.4, s: seed() }));
+const PX = x => X0 + x * LEN * K, Y = (x, s) => H / 2 + s * WALL[Math.max(0, Math.min(N, Math.round(x * N)))] * K;
+const hue = (M, a) => { const k = Math.min(1, M / 3.2); return `hsla(${262 - k * 8},${55 + k * 35}%,${40 + k * 40}%,${a})`; };
 
 function draw() {
   cx.clearRect(0, 0, W, H);
+  const g = cx.createLinearGradient(PX(0), 0, PX(1), 0);
+  for (let i = 0; i <= N; i += 10) g.addColorStop(i / N, hue(ST[i].M, .2));
+  cx.fillStyle = g; cx.beginPath();
+  for (const c of ST) cx.lineTo(PX(c.x), Y(c.x, -1));
+  for (const c of [...ST].reverse()) cx.lineTo(PX(c.x), Y(c.x, 1));
+  cx.fill();
   cx.lineWidth = 1.4;
   for (const q of parts) {
-    const c = at(q.x), len = .012 + c.v * .035, k = Math.min(1, c.M / 3.2);
-    cx.strokeStyle = `hsl(${258 + k * 8} ${55 + k * 35}% ${42 + k * 38}%)`;
+    if (q.x > END) continue;
+    const c = at(q.x), len = .01 + c.v * .035;
+    cx.strokeStyle = hue(c.M, q.x > 1 ? Math.max(0, .9 * (END - q.x) / (END - 1)) : 1);   // exhaust just fades out, it is not solved
     cx.beginPath();
-    for (let j = 0; j <= 6; j++) { const x = Math.max(0, q.x - len * j / 6); cx.lineTo(x * W, Y(x, q.s)); }
+    for (let j = 0; j <= 6; j++) { const x = Math.max(0, q.x - len * j / 6); cx.lineTo(PX(x), Y(x, q.s)); }
     cx.stroke();
   }
-  cx.strokeStyle = '#eeecf3'; cx.lineWidth = 1.5;
-  for (const s of [-1, 1]) { cx.beginPath(); for (const c of ST) cx.lineTo(c.x * W, Y(c.x, s)); cx.stroke(); }
+  cx.strokeStyle = '#eeecf3'; cx.lineWidth = 2;
+  for (const s of [-1, 1]) { cx.beginPath(); for (const c of ST) cx.lineTo(PX(c.x), Y(c.x, s)); cx.stroke(); }
+  cx.beginPath(); cx.moveTo(PX(0), Y(0, -1)); cx.lineTo(PX(0), Y(0, 1)); cx.stroke();
   const c = ST[probe.value];
-  cx.strokeStyle = '#d9905f'; cx.beginPath(); cx.moveTo(c.x * W, Y(c.x, -1)); cx.lineTo(c.x * W, Y(c.x, 1)); cx.stroke();
+  cx.strokeStyle = '#d9905f'; cx.beginPath(); cx.moveTo(PX(c.x), Y(c.x, -1)); cx.lineTo(PX(c.x), Y(c.x, 1)); cx.stroke();
 }
 function frame() {
   if (!visible || still.matches) { running = false; return; }
-  for (const q of parts) { q.x += at(q.x).v * .0032 + .0003; if (q.x > 1) { q.x = 0; q.s = Math.random() * 1.84 - .92; } }
+  for (const q of parts) { q.x += at(q.x).v * .0032 + .0003; if (q.x > END) { q.x = 0; q.s = seed(); } }
   draw(); requestAnimationFrame(frame);
 }
 function start() { if (!running && !still.matches) { running = true; requestAnimationFrame(frame); } }
 function read() {
   const c = ST[probe.value];
-  const name = Math.abs(c.x - THROAT) < .003 ? 'Throat' : c.x < .22 ? 'Chamber' : c.x < THROAT ? 'Converging' : c.x > .995 ? 'Exit' : 'Diverging';
-  $('#r-st').textContent = name; $('#r-a').textContent = c.A.toFixed(2); $('#r-m').textContent = c.M.toFixed(2);
-  $('#r-t').textContent = c.T.toFixed(3); $('#r-p').textContent = c.p.toFixed(c.p < .1 ? 4 : 3);
+  const i = +probe.value, name = i === 0 ? 'Injector face' : i === IT ? 'Throat' : i === N ? 'Exit' : i > IT ? 'Diverging' : WALL[i] > WALL[0] - .002 ? 'Chamber' : 'Converging';
+  $('#r-st').textContent = `${name}, ${Math.round(c.x * LEN * 25.4)} mm`; $('#r-a').textContent = c.A.toFixed(2); $('#r-m').textContent = c.M.toFixed(2);
+  $('#r-v').textContent = `${(Math.round(c.v * A0 / 10) * 10).toLocaleString('en-US')} m/s`;
+  $('#r-p').textContent = c.p * PC < 1e6 ? `${Math.round(c.p * PC / 1e3)} kPa` : `${(c.p * PC / 1e6).toFixed(2)} MPa`; $('#r-t').textContent = c.T.toFixed(2);
   probe.setAttribute('aria-valuetext', `${name}, Mach ${c.M.toFixed(2)}`);
   if (!running) draw();
 }
 function size() {
   const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+  K = Math.min(H * .9 / (2 * WALL[N]), W * .93 / LEN); X0 = Math.max(10, W * .02); END = Math.max(1.03, (W - X0) / (LEN * K));
   cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); draw();
 }
 probe.addEventListener('input', read);
-probe.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); probe.value = (e.clientX - r.left) / r.width * N; read(); } });
+probe.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); probe.value = (e.clientX - r.left - X0) / (LEN * K) * N; read(); } });
 new ResizeObserver(size).observe(cv);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(cv);
 still.addEventListener('change', start);
