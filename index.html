@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atharva Babu | Propulsion, CFD and Structures</title>
+<meta name="description" content="Aerospace engineering portfolio of Atharva Babu, The Ohio State University. Liquid rocket propulsion, CFD and structures.">
+<meta property="og:title" content="Atharva Babu | Propulsion, CFD and Structures">
+<meta property="og:description" content="Liquid rocket propulsion, CFD and structures work from Ohio State.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131318">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131318'/%3E%3Cpath d='M4 7C12 7 11 13 15 13S22 8 28 5V27C22 24 19 19 15 19S12 25 4 25Z' fill='%23a98bf5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { night:'#131318', panel:'#1a1a21', line:'#2e2d38', ink:'#eeecf3', dim:'#a5a2b3', violet:'#b39af8', deep:'#6d4fc4', copper:'#d9905f' },
+  fontFamily: { sans:['Inter','system-ui','sans-serif'], mono:['"JetBrains Mono"','ui-monospace','monospace'] }
+} } };
+</script>
+<style>
+  html { scroll-behavior:smooth; scroll-padding-top:5rem; background:#131318; }
+  body { background:#131318; color:#eeecf3; font-family:Inter,system-ui,sans-serif; }
+  ::selection { background:#6d4fc4; color:#fff; }
+  :focus-visible { outline:2px solid #b39af8; outline-offset:3px; }
+  h1,h2,h3 { text-wrap:balance; }
+
+  #probe { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:crosshair; touch-action:pan-y; }
+  .nozzle:focus-within { outline:2px solid #b39af8; outline-offset:3px; }
+
+  .card { position:relative; display:flex; flex-direction:column; background:#1a1a21; border:1px solid #2e2d38; transition:border-color .2s; }
+  .card:hover, .card:focus-within { border-color:#b39af8; }
+  .card .open::after { content:""; position:absolute; inset:0; }
+  .card .open:focus-visible { outline:none; }
+  .card:has(.open:focus-visible) { outline:2px solid #b39af8; outline-offset:3px; }
+  .thumb { position:relative; height:13rem; flex:none; overflow:hidden; background:#24232d; border-bottom:1px solid #2e2d38; }
+  .thumb img { width:100%; height:100%; object-fit:cover; filter:brightness(.88); transition:filter .2s; }
+  .card:hover .thumb img { filter:none; }
+  @media (min-width:1024px) {
+    .all .split, .all .wide { grid-column:span 2; }
+    .all .wide .thumb { flex:1 0 13rem; }
+    .all .split { flex-direction:row; }
+    .all .split .thumb { width:52%; height:auto; min-height:22rem; border-bottom:0; border-right:1px solid #2e2d38; }
+    .all .split .thumb img { position:absolute; inset:0; }
+  }
+  .missing { display:grid; place-items:center; width:100%; height:100%; min-height:12rem; color:#a5a2b3; font:400 .8rem "JetBrains Mono",monospace;
+    background:repeating-linear-gradient(135deg,#1f1e27 0 10px,#24232d 10px 20px); }
+
+  .missing ~ span { display:none; }
+
+  .filter[aria-pressed="true"] { background:#b39af8; border-color:#b39af8; color:#131318; }
+
+  dialog { margin:0 0 0 auto; width:min(54rem,100%); max-width:100%; height:100dvh; max-height:100dvh; padding:0; background:#131318; color:#eeecf3; border-left:1px solid #2e2d38; overscroll-behavior:contain; }
+  dialog::backdrop { background:rgba(8,7,12,.75); }
+  dialog[open] { animation:slide .22s ease-out; }
+  @keyframes slide { from { transform:translateX(2rem); opacity:0; } }
+  body:has(dialog[open]) { overflow:hidden; }
+
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *,*::after { animation:none!important; transition:none!important; }
+  }
+</style>
+</head>
+<body class="antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-violet focus:px-4 focus:py-2 focus:text-night">Skip to content</a>
+
+<header class="sticky top-0 z-40 border-b border-line bg-night">
+  <nav aria-label="Main" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 md:px-8">
+    <a href="#top" class="py-4 font-semibold tracking-tight">Atharva Babu</a>
+    <button id="menuBtn" aria-expanded="false" aria-controls="menu" class="border border-line px-3 py-1.5 text-sm md:hidden">Menu</button>
+    <div id="menu" class="hidden w-full flex-col border-t border-line py-2 text-sm text-dim md:flex md:w-auto md:flex-row md:gap-7 md:border-0 md:py-0">
+      <a class="py-2.5 hover:text-violet" href="#about">About</a>
+      <a class="py-2.5 hover:text-violet" href="#experience">Experience</a>
+      <a class="py-2.5 hover:text-violet" href="#projects">Projects</a>
+      <a class="py-2.5 hover:text-violet" href="#skills">Skills</a>
+      <a class="py-2.5 hover:text-violet" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section id="top" class="mx-auto max-w-6xl px-5 pt-12 md:px-8 md:pt-16">
+  <div class="grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-12">
+    <h1 class="text-6xl font-bold leading-[.92] tracking-tighter sm:text-7xl lg:text-8xl">Atharva<br><span class="text-violet">Babu</span></h1>
+    <div>
+      <p class="text-lg leading-relaxed">I design and analyze liquid rocket engine hardware: injectors, chambers, nozzles, and the structures that hold them.</p>
+      <p class="mt-3 text-dim">Aerospace Engineering at The Ohio State University. Propulsion, CFD and structures.</p>
+      <div class="mt-5 flex flex-wrap gap-3 text-sm font-medium">
+        <a href="#projects" class="bg-violet px-4 py-2.5 text-base text-[#131318] hover:bg-ink">See projects</a>
+        <a href="mailto:Atharvab246@gmail.com" class="border border-line px-4 py-2.5 text-base text-ink hover:border-violet hover:text-violet">Email me</a>
+      </div>
+    </div>
+  </div>
+
+  <figure class="mt-10 border border-line bg-panel">
+    <div class="nozzle relative h-56 md:h-72">
+      <canvas id="flow" class="h-full w-full" aria-hidden="true"></canvas>
+      <input id="probe" type="range" min="0" max="200" value="90" aria-label="Axial station along the nozzle">
+    </div>
+    <dl class="grid grid-cols-2 border-t border-line font-mono text-sm sm:grid-cols-5">
+      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Station</dt><dd id="r-st"></dd></div>
+      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Area ratio A/A*</dt><dd id="r-a"></dd></div>
+      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Mach</dt><dd id="r-m" class="text-violet"></dd></div>
+      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">T/T₀</dt><dd id="r-t"></dd></div>
+      <div class="px-4 py-3"><dt class="text-xs text-dim">p/p₀</dt><dd id="r-p"></dd></div>
+    </dl>
+    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Solved live with quasi-1D isentropic relations, γ = 1.20, on a generic contour.</figcaption>
+  </figure>
+
+  <dl class="mt-4 grid border border-line text-sm sm:grid-cols-2 lg:grid-cols-4">
+    <div class="border-b border-line px-4 py-3 sm:border-r lg:border-b-0"><dt class="text-dim">Now</dt><dd>Propulsion intern, Bedrock Aerospace</dd></div>
+    <div class="border-b border-line px-4 py-3 lg:border-b-0 lg:border-r"><dt class="text-dim">Engine</dt><dd>Auranos, staged-combustion kerolox</dd></div>
+    <div class="border-b border-line px-4 py-3 sm:border-b-0 sm:border-r"><dt class="text-dim">Tested</dt><dd>Waterflow and 3,000 lbf hot-fire</dd></div>
+    <div class="px-4 py-3"><dt class="text-dim">Columbus, OH</dt><dd><time id="clock" class="font-mono">Eastern Time</time></dd></div>
+  </dl>
+</section>
+
+<section id="about" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
+  <div class="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-14">
+    <figure>
+      <div class="aspect-[4/5] overflow-hidden border border-line">
+        <img src="assets/media/IMG_7587.jpeg" data-fallback alt="Metal thrust chamber with a bolted flange, threaded instrumentation bosses and a ribbed throat, standing on a lab desk" class="h-full w-full object-cover">
+      </div>
+      <figcaption class="mt-2 text-sm text-dim">Thrust chamber hardware on the bench.</figcaption>
+    </figure>
+    <div>
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">About</h2>
+      <p class="mt-5 max-w-prose text-lg leading-relaxed">I lead thrust chamber assembly work on Ohio State's liquid rocketry team and work on 3D-printed engines as a propulsion manufacturing intern. I like the part of the job where the cycle analysis, the CFD and the machine shop all have to agree.</p>
+      <p class="mt-4 max-w-prose leading-relaxed text-dim">Outside the lab I'm a Resident Advisor for 46 residents in Park-Stradley Hall, compete with the Ohio State Fusion dance team, play club volleyball, and make content for about 10,000 followers.</p>
+      <dl class="mt-8 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">Degree</dt><dd>B.S. Aerospace Engineering, minor in Astrophysics and Astronomy</dd></div>
+        <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">Graduation</dt><dd>Expected May 2028</dd></div>
+        <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">GPA</dt><dd>3.6/4.0, Dean's List 2025 and 2026</dd></div>
+        <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">Eligibility</dt><dd>U.S. citizen, clearance eligible</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
+  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Experience</h2>
+  <ol class="mt-8 divide-y divide-line border-y border-line">
+    <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
+      <div><h3 class="text-xl font-semibold">Bedrock Aerospace</h3><p class="mt-1">Propulsion Manufacturing Engineering Intern</p><p class="mt-2 font-mono text-sm text-dim">Oct 2026 to present, remote</p></div>
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+        <li>Design thrust chambers in SolidWorks for 3D-printed Inconel and copper liquid rocket engines from 0.3 kN to 15 kN, built by DMLS laser powder bed fusion.</li>
+        <li>Run OpenFOAM simulations of regenerative cooling, flow and thermal behavior, then iterate injector, chamber, throat and nozzle geometry for manufacturability.</li>
+      </ul>
+    </li>
+    <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
+      <div><h3 class="text-xl font-semibold">Buckeye Space Launch Initiative</h3><p class="mt-1">Propulsion Lead, Thrust Chamber Assembly</p><p class="mt-2 font-mono text-sm text-dim">Jan 2026 to present, Columbus, OH</p></div>
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+        <li>Lead thrust chamber assembly design: coaxial swirl injectors, manifold dome, faceplate and nozzle, in aluminum, GRCop-42 and Inconel 718 with a YSZ coating.</li>
+        <li>Supported waterflow testing and a 3,000 lbf hot-fire.</li>
+        <li>Built a MATLAB solver for chamber mass flow (9.02 kg/s) and pressure drop across a 2.8 to 10 MPa chamber pressure range.</li>
+        <li>Ran Ansys Fluent and CFX with k-omega SST and real-gas Redlich-Kwong models, plus modal analysis.</li>
+      </ul>
+    </li>
+    <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
+      <div><h3 class="text-xl font-semibold">Formula Buckeyes, Ohio State FSAE</h3><p class="mt-1">Structures Designer</p><p class="mt-2 font-mono text-sm text-dim">Aug 2025 to May 2026, Columbus, OH</p></div>
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+        <li>Designed a parametric 40-member AISI 4130 steel space frame with SolidWorks weldments.</li>
+        <li>Ran beam FEA in NX Nastran and SolidWorks under a 200 N·m torsion load, raising stiffness 46% to 1,680 N·m/deg at 28.6 kg.</li>
+      </ul>
+    </li>
+    <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
+      <div><h3 class="text-xl font-semibold">Stanford University</h3><p class="mt-1">Summer Research Intern</p><p class="mt-2 font-mono text-sm text-dim">Jun 2024 to Aug 2024, Stanford, CA</p></div>
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+        <li>Benchmarked Distributional Soft Actor-Critic variants (IQN, QR-DQN and FQF combined with SAC) in Python and C++ across 5 MuJoCo environments.</li>
+        <li>Co-authored the resulting SHTEM 2024 paper on distributional reinforcement learning.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section id="projects" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
+  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Projects</h2>
+  <p class="mt-4 max-w-prose leading-relaxed text-dim">Completed work comes first. Entries marked <span class="text-copper">Concept study</span> are design proposals: their numbers are targets and assumptions, not results, and their images are illustrations.</p>
+  <div id="filters" role="group" aria-label="Filter projects by category" class="mt-7 flex flex-wrap gap-2 text-sm"></div>
+  <p id="count" role="status" class="sr-only"></p>
+  <div id="grid" class="all mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  <noscript><p class="mt-6 text-dim">Project details need JavaScript. Email me and I'll send the PDF portfolio.</p></noscript>
+</section>
+
+<section id="skills" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
+  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Skills</h2>
+  <dl class="mt-8 divide-y divide-line border-y border-line leading-relaxed">
+    <div class="grid gap-2 py-5 md:grid-cols-[2fr_3fr] md:gap-14"><dt class="font-semibold">Simulation and analysis</dt><dd class="text-dim">Ansys Fluent, CFX and Mechanical, OpenFOAM, NX Nastran, Rocket Propulsion Analysis (RPA), MATLAB, Simulink</dd></div>
+    <div class="grid gap-2 py-5 md:grid-cols-[2fr_3fr] md:gap-14"><dt class="font-semibold">CAD and drawings</dt><dd class="text-dim">SolidWorks, Siemens NX, CATIA, PTC Creo, AutoCAD, Onshape, Fusion 360, GD&amp;T</dd></div>
+    <div class="grid gap-2 py-5 md:grid-cols-[2fr_3fr] md:gap-14"><dt class="font-semibold">Manufacturing and test</dt><dd class="text-dim">DMLS laser powder bed fusion, CNC programming, mills, lathes, welding, wet layup, test stand fixtures, work instructions, test plans</dd></div>
+    <div class="grid gap-2 py-5 md:grid-cols-[2fr_3fr] md:gap-14"><dt class="font-semibold">Programming</dt><dd class="text-dim">Python, C/C++, Java, MATLAB</dd></div>
+  </dl>
+</section>
+
+<section id="contact" class="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
+  <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Contact</h2>
+  <p class="mt-4 max-w-prose text-dim">Hiring for propulsion, CFD or structures, or want to talk through a project? Email is best.</p>
+  <a href="mailto:Atharvab246@gmail.com" class="mt-6 inline-block break-all text-2xl font-semibold tracking-tight text-violet underline decoration-deep underline-offset-8 hover:decoration-violet sm:text-4xl">Atharvab246@gmail.com</a>
+  <div class="mt-8 flex gap-6">
+    <a class="underline decoration-line underline-offset-4 hover:text-violet" href="https://www.linkedin.com/in/atharvababu" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="underline decoration-line underline-offset-4 hover:text-violet" href="https://github.com/AtharvaBabu" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-line"><p class="mx-auto max-w-6xl px-5 py-6 text-sm text-dim md:px-8">Atharva Babu, Columbus, OH</p></footer>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-night px-5 py-3 md:px-8">
+    <p id="d-cats" class="text-sm text-dim"></p>
+    <button id="d-close" class="border border-line px-3 py-1.5 text-sm hover:border-violet hover:text-violet">Close</button>
+  </div>
+  <div id="d-body" class="px-5 pb-16 pt-8 md:px-8"></div>
+</dialog>
+
+<script>
+const MEDIA = 'assets/media/';
+
+/* ---------- Project content. Edit here. ----------
+   concept:true adds the "Concept study" label and AI-illustration captions.
+   Remove it only once the analysis has been run and the numbers are yours. */
+const PROJECTS = [
+  { title:'Auranos 16-Element Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
+    tools:['SolidWorks','MATLAB','Ansys CFD','RPA'],
+    kpis:[['16','elements'],['Inconel 718','material'],['4.7 MPa','pressure drop'],['−18%','material and manufacturing cost']],
+    summary:'Injector array for an oxygen-rich staged-combustion kerolox engine, with orifices sized against RPA cycle targets and checked in CFD for film cooling coverage and pressure drop.',
+    method:['Sized orifices against RPA cycle targets for a 4.7 MPa injector pressure drop with swirl and propellant mixing.',
+      'Built a MATLAB flow solver to map injector requirements across a 4.5 to 10 MPa chamber pressure range.',
+      'Checked pressure drop and film cooling coverage in Ansys CFD on a structured mesh with wall inflation layers.',
+      'Compacted the element to cut material and manufacturing cost by 18%.'],
+    media:[['swirl_injector_cad.png','Single element, section view'],['swirl_injector_array.png','16-element array in the faceplate'],['swirl_injector_cfd.png','Structured mesh and velocity magnitude with gas core'],['swirl_injector_element.png','Single element']] },
+
+  { title:'Injector Faceplate and Manifold Dome Assembly', cats:['Propulsion','Structures'],
+    tools:['SolidWorks','Aluminum','GD&T'],
+    kpis:[['16','elements in one plate'],['Bolted','full-perimeter flange'],['Threaded','dome inlet']],
+    summary:'Aluminum faceplate and dome that seat all 16 swirl elements and distribute the O/F mixture evenly across them.',
+    method:['Laid out the 16-element pattern so the elements cover the chamber inlet evenly.',
+      'Integrated the plate into a flange with a full bolt circle around the perimeter.',
+      'Fed the array through a manifold dome with a threaded inlet port, refined for even O/F distribution.'],
+    media:[['faceplate_assembly.png','Faceplate and bolted flange'],['manifold_dome.png','Manifold dome'],['faceplate_side.png','Side profile']] },
+
+  { title:'2D Axisymmetric Supersonic Nozzle CFD', cats:['CFD / FEA','Propulsion'], layout:'wide',
+    tools:['Ansys Fluent','RPA','Redlich-Kwong real gas'],
+    kpis:[['~3.24 km/s','peak velocity'],['60%','bell contour'],['Captured','Mach diamonds']],
+    summary:'Transient density-based simulation used to check RPA nozzle performance and resolve the shock structure downstream of the exit.',
+    method:['Used a density-based transient solver for high-speed flow and shock capture.',
+      'Modeled real-gas behavior with Redlich-Kwong density and a piecewise-linear specific heat.',
+      'Shortened the contour to a 60% bell to reduce material.',
+      'Derived maximum uncooled wall temperatures to set cooling requirements.',
+      "Compared against a teammate's steady-state ideal-gas simulations."],
+    media:[['nozzle_mach_diamonds.png','Velocity magnitude and Mach diamonds'],['nozzle_mesh.png','Segmented nozzle mesh in Fluent']] },
+
+  { title:'FSAE Tube Frame Chassis Torsion FEA', cats:['Structures','CFD / FEA'],
+    tools:['SolidWorks Weldments','NX Nastran'],
+    kpis:[['+46%','torsional stiffness'],['1,680 N·m/deg','from 1,150'],['200 N·m','torsion couple'],['28.6 kg','AISI 4130']],
+    summary:'Parametric 40-member space frame, iterated through floor and hoop triangulation and ranked by stiffness-to-weight.',
+    method:['Drove wheelbase, track width and hoop heights by equations in a parametric 3D sketch.',
+      'Generated the weldment and cut list from 4130 members, trimmed at every joint.',
+      'Fixed the rear bulkhead and applied equal and opposite vertical loads at the front corners.',
+      'Computed stiffness from corner deflections: twist = atan(Δδ / track), k = T / twist.'],
+    limits:'Static beam model with idealized rigid joints. No weld or joint compliance, and no dynamic loading.',
+    media:[['fsae_spaceframe_fea.png','Axial and bending stress under 200 N·m torsion'],['fsae_displacement.png','Vertical displacement, deformation exaggerated'],['fsae_weldment.png','40-member weldment frame']] },
+
+  { title:'NACA 2412 Vortex-Lattice Solver', cats:['CFD / FEA','ML / Software'],
+    tools:['Python','NumPy','Matplotlib'],
+    kpis:[['6.28/rad','lift slope, within 0.1% of 2π'],['−2.06°','zero-lift angle'],['2.05×10⁶','Reynolds number']],
+    summary:'Airfoil solver written from scratch in Python and validated against thin-airfoil theory.',
+    method:['Generated NACA 4-digit geometry analytically with cosine-spaced panels.',
+      'Placed a bound vortex at each quarter-chord and enforced flow tangency at the three-quarter-chord point.',
+      'Solved for panel circulation, then lift by Kutta-Joukowski and the chordwise loading.',
+      'Estimated profile drag (Cd₀ = 0.0051) with a flat-plate and form-factor build-up.'],
+    limits:'Potential-flow theory with no stall or separation model. Profile drag is an empirical estimate, not a boundary-layer solve.',
+    media:[['naca2412_vlm_plots.png','Lift coefficient vs. angle of attack'],['naca2412_loading.png','Loading distribution at α = 5°'],['naca2412_profile.png','NACA 2412 section']] },
+
+  { title:'Helical Regenerative Cooling Channels for Auranos', cats:['Propulsion','CFD / FEA'], concept:true, layout:'split',
+    tools:['Ansys Fluent (CHT)','GRCop-42','MATLAB','Python'],
+    kpis:[['72','helical channels'],['< 920 K','wall temperature limit'],['< 6.8%','pressure drop budget'],['12.4 kg/s','assumed coolant flow']],
+    summary:'Proposed conjugate heat transfer study comparing straight axial channels with variable-aspect-ratio helical channels in a GRCop-42 liner.',
+    method:['Set the hot-gas boundary condition from a Bartz estimate, then couple it to a 3D conjugate model of one channel pitch.',
+      'Sweep throat fin thickness and channel width against wall temperature and coolant pressure drop.',
+      'Track coolant-side wall temperature for boiling and coking margin at the throat.',
+      'Reject any layout over 920 K at the wall or over the 6.8% pressure drop budget.'],
+    limits:"The 12.4 kg/s coolant flow is an uprated case. It exceeds the engine's current 9.02 kg/s total chamber flow, so channel sizing would need rescaling for today's operating point.",
+    media:[['auranos_regen_cfd.jpg','Cooling channel cutaway']] },
+
+  { title:'Injector Dome and Bolted Flange Thermo-Structural FEA', cats:['CFD / FEA','Structures'], concept:true,
+    tools:['Ansys Mechanical','Inconel 718'],
+    kpis:[['35 MPa','combined pressure and preload case'],['482 MPa','von Mises allowance'],['2.1','target safety factor'],['1.42M','planned hex-dominant elements']],
+    summary:'Proposed static and bolt-preload model of the dome joint under peak chamber pressure and cryogenic thermal soak.',
+    method:['Apply bolt preload first, then pressure, then the cryogenic temperature field as separate load steps.',
+      'Refine the mesh at bolt-hole bosses and the flange fillet until peak stress converges.',
+      'Compare the baseline with chamfered rib transitions, aiming for a 19% cut in local peak stress.',
+      'Check the flange fillet for fatigue over the expected number of firings.'],
+    limits:'The stress allowance comes from the target safety factor on room-temperature Inconel 718 yield strength.',
+    media:[['injector_dome_fea.jpg','Injector dome stress contours']] },
+
+  { title:'Buckeye Vertical Carbon Fiber Monocoque', cats:['Structures','CFD / FEA'], concept:true,
+    tools:['SolidWorks','Ansys ACP','Prepreg CFRP'],
+    kpis:[['3,420 N·m/deg','stiffness target'],['21.4 kg','shell mass target'],['−25%','vs. steel space frame']],
+    summary:'Proposed carbon fiber replacement for the 28.6 kg steel frame, with bonded 7075-T6 suspension inserts and titanium fasteners.',
+    method:['Build the 2×2 twill laminate in Ansys ACP, with ply drop-offs away from the suspension pickups.',
+      'Run the same torsion case as the steel frame for a direct stiffness comparison.',
+      'Use the Tsai-Wu failure index to size plies for torsion and front-impact load paths.',
+      'Test bonded insert coupons in pull-out before committing to a layup.'],
+    limits:'Laminate allowables would need coupon testing, and the layup would need to meet FSAE structural equivalency rules.',
+    media:[['buckeye_cf_chassis.jpg','Monocoque chassis']] },
+
+  { title:'Transient Cryo Chilldown and Feedline Model', cats:['Propulsion','CFD / FEA'], concept:true,
+    tools:['OpenFOAM','Python','MATLAB'],
+    kpis:[['14.2 s','target chilldown time'],['Two-phase','LOX film boiling'],['Water hammer','damping check']],
+    summary:'Proposed 1D/3D model of liquid oxygen feedline chilldown, covering valve-opening pressure spikes, film boiling and slosh coupling before ignition.',
+    method:['Model the line in 1D with wall heat capacity and a film-to-nucleate boiling transition.',
+      'Use 3D OpenFOAM cases for the valve and elbow regions to calibrate 1D losses.',
+      'Estimate the valve-opening spike with the Joukowsky relation, then check damping in the transient model.',
+      'Couple tank slosh as a time-varying inlet pressure.'],
+    limits:'Standard interFoam has no phase change, so the boiling cases need an added mass-transfer model.',
+    media:[] },
+];
+
+const $ = s => document.querySelector(s);
+const list = (a, f) => a.map(f).join('');
+const badge = '<span class="text-copper">Concept study</span>';
+const missing = '<div class="missing" role="img" aria-label="Figure pending">Figure pending</div>';
+
+// Missing image: swap in the placeholder (error events don't bubble, so capture)
+const swap = img => { console.warn('Missing media:', img.getAttribute('src')); img.outerHTML = missing; };
+document.addEventListener('error', e => { if (e.target.matches?.('img[data-fallback]')) swap(e.target); }, true);
+document.querySelectorAll('img[data-fallback]').forEach(i => { if (i.complete && !i.naturalWidth) swap(i); });
+
+/* ---------- Grid and filters ---------- */
+const CATS = ['All','Propulsion','CFD / FEA','Structures','ML / Software'];
+$('#filters').innerHTML = list(CATS, c => `<button class="filter border border-line px-3.5 py-2 hover:border-violet" aria-pressed="${c==='All'}" data-cat="${c}">${c}</button>`);
+
+$('#grid').innerHTML = list(PROJECTS, (p, i) => {
+  p.i = i;
+  return `<article class="card ${p.layout || ''}" data-i="${i}">
+    <div class="thumb">${p.media[0] ? `<img data-fallback loading="lazy" src="${MEDIA + p.media[0][0]}" alt="">` : missing}
+      ${p.concept && p.media[0] ? '<span class="absolute bottom-2 left-2 bg-night px-2 py-1 text-xs text-copper">Illustration</span>' : ''}</div>
+    <div class="flex flex-1 flex-col p-5">
+      <p class="text-sm text-dim">${p.concept ? badge + ', ' : ''}${p.cats.join(', ')}</p>
+      <h3 class="mt-2 text-xl font-semibold leading-snug tracking-tight"><button class="open text-left">${p.title}</button></h3>
+      <p class="mt-3 text-sm leading-relaxed text-dim">${p.summary}</p>
+      <ul class="mt-auto flex flex-wrap gap-2 pt-5 font-mono text-xs">${list(p.kpis.slice(0, 3), k => `<li class="border border-line px-2 py-1"><span class="${p.concept ? 'text-copper' : 'text-violet'}">${k[0]}</span> ${k[1]}</li>`)}</ul>
+    </div></article>`;
+});
+
+$('#filters').addEventListener('click', e => {
+  const cat = e.target.dataset.cat; if (!cat) return;
+  document.querySelectorAll('.filter').forEach(b => b.setAttribute('aria-pressed', b === e.target));
+  let n = 0;
+  document.querySelectorAll('.card').forEach(c => {
+    const show = cat === 'All' || PROJECTS[c.dataset.i].cats.includes(cat);
+    c.style.display = show ? '' : 'none'; n += show;
+  });
+  $('#grid').classList.toggle('all', cat === 'All');
+  $('#count').textContent = `${n} projects shown`;
+});
+
+/* ---------- Case study drawer (native dialog: Esc and focus handled by the browser) ---------- */
+const dlg = $('#detail');
+$('#grid').addEventListener('click', e => {
+  const btn = e.target.closest('.open'); if (!btn) return;
+  const p = PROJECTS[btn.closest('.card').dataset.i];
+  const h = t => `<h3 class="mt-10 text-lg font-semibold">${t}</h3>`;
+  $('#d-cats').innerHTML = (p.concept ? badge + ', ' : '') + p.cats.join(', ');
+  $('#d-body').innerHTML = `
+    <h2 id="d-title" class="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">${p.title}</h2>
+    <p class="mt-4 max-w-prose text-lg leading-relaxed">${p.summary}</p>
+    ${p.concept ? '<p class="mt-5 border border-copper/50 px-4 py-3 text-sm leading-relaxed">This is a design proposal. The numbers are targets and assumptions, not simulation or test results.</p>' : ''}
+    <dl class="mt-7 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-${p.kpis.length}">${list(p.kpis, (k, i) => `<div class="flex flex-col-reverse justify-end bg-panel p-4 ${p.kpis.length === 3 && i === 2 ? 'col-span-2 sm:col-span-1' : ''}"><dt class="mt-1 text-sm text-dim">${k[1]}</dt><dd class="font-mono ${p.concept ? 'text-copper' : 'text-violet'}">${k[0]}</dd></div>`)}</dl>
+    ${h(p.concept ? 'Planned method' : 'Method')}
+    <ul class="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">${list(p.method, m => `<li>${m}</li>`)}</ul>
+    ${p.limits ? h(p.concept ? 'Assumptions and open issues' : 'Limitations') + `<p class="mt-3 max-w-prose leading-relaxed text-dim">${p.limits}</p>` : ''}
+    ${h('Tools')}<p class="mt-3 text-dim">${p.tools.join(', ')}</p>
+    ${p.media.length ? h(p.concept ? 'Illustration' : 'Figures') + `<div class="mt-4 grid gap-5 sm:grid-cols-2">${list(p.media, ([f, cap], i) => `
+      <figure class="${i === 0 ? 'sm:col-span-2' : ''}"><a href="${MEDIA + f}" target="_blank" rel="noopener" class="block border border-line bg-panel hover:border-violet"><img data-fallback src="${MEDIA + f}" alt="${cap}" class="${i === 0 ? 'max-h-[30rem]' : 'h-56'} w-full object-contain"></a>
+      <figcaption class="mt-2 text-sm text-dim">${cap}${p.concept ? '. AI-generated illustration, not solver output.' : ''}</figcaption></figure>`)}</div>` : ''}`;
+  dlg.showModal(); dlg.scrollTop = 0;
+});
+$('#d-close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- Mobile menu ---------- */
+const setMenu = open => { $('#menu').classList.toggle('hidden', !open); $('#menu').classList.toggle('flex', open); $('#menuBtn').setAttribute('aria-expanded', open); };
+$('#menuBtn').addEventListener('click', () => setMenu($('#menu').classList.contains('hidden')));
+$('#menu').addEventListener('click', e => { if (e.target.matches('a')) setMenu(false); });
+
+/* ---------- Clock ---------- */
+const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-US', { timeZone:'America/New_York', hour12:false, timeZoneName:'short' });
+tick(); setInterval(tick, 1000);
+
+/* ---------- Nozzle: quasi-1D isentropic flow ---------- */
+const G = 1.2, N = 200, THROAT = .45;
+const radius = x => x < .22 ? 2.2 : x < THROAT ? 1.6 + .6 * Math.cos(Math.PI * (x - .22) / (THROAT - .22)) : 1 + 2 * (1 - (1 - (x - THROAT) / (1 - THROAT)) ** 1.8);
+const areaRatio = M => (2 / (G + 1) * (1 + (G - 1) / 2 * M * M)) ** ((G + 1) / (2 * (G - 1))) / M;
+const ST = Array.from({ length: N + 1 }, (_, i) => {
+  const x = i / N, A = radius(x) ** 2;
+  let lo = x < THROAT ? 1e-3 : 1, hi = x < THROAT ? 1 : 10;
+  for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; (areaRatio(m) > A) === (x < THROAT) ? lo = m : hi = m; }
+  const M = A < 1.0001 ? 1 : (lo + hi) / 2, T = 1 / (1 + (G - 1) / 2 * M * M);
+  return { x, A, M, T, p: T ** (G / (G - 1)), v: M * Math.sqrt(T) };
+});
+const at = x => ST[Math.max(0, Math.min(N, Math.round(x * N)))];
+
+const cv = $('#flow'), cx = cv.getContext('2d'), probe = $('#probe');
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+let W, H, visible = true, running = false;
+const parts = Array.from({ length: 130 }, () => ({ x: Math.random(), s: Math.random() * 1.84 - .92 }));
+const Y = (x, s) => H / 2 + s * radius(x) * H * .145;
+
+function draw() {
+  cx.clearRect(0, 0, W, H);
+  cx.lineWidth = 1.4;
+  for (const q of parts) {
+    const c = at(q.x), len = .012 + c.v * .035, k = Math.min(1, c.M / 3.2);
+    cx.strokeStyle = `hsl(${258 + k * 8} ${55 + k * 35}% ${42 + k * 38}%)`;
+    cx.beginPath();
+    for (let j = 0; j <= 6; j++) { const x = Math.max(0, q.x - len * j / 6); cx.lineTo(x * W, Y(x, q.s)); }
+    cx.stroke();
+  }
+  cx.strokeStyle = '#eeecf3'; cx.lineWidth = 1.5;
+  for (const s of [-1, 1]) { cx.beginPath(); for (const c of ST) cx.lineTo(c.x * W, Y(c.x, s)); cx.stroke(); }
+  const c = ST[probe.value];
+  cx.strokeStyle = '#d9905f'; cx.beginPath(); cx.moveTo(c.x * W, Y(c.x, -1)); cx.lineTo(c.x * W, Y(c.x, 1)); cx.stroke();
+}
+function frame() {
+  if (!visible || still.matches) { running = false; return; }
+  for (const q of parts) { q.x += at(q.x).v * .0032 + .0003; if (q.x > 1) { q.x = 0; q.s = Math.random() * 1.84 - .92; } }
+  draw(); requestAnimationFrame(frame);
+}
+function start() { if (!running && !still.matches) { running = true; requestAnimationFrame(frame); } }
+function read() {
+  const c = ST[probe.value];
+  const name = Math.abs(c.x - THROAT) < .003 ? 'Throat' : c.x < .22 ? 'Chamber' : c.x < THROAT ? 'Converging' : c.x > .995 ? 'Exit' : 'Diverging';
+  $('#r-st').textContent = name; $('#r-a').textContent = c.A.toFixed(2); $('#r-m').textContent = c.M.toFixed(2);
+  $('#r-t').textContent = c.T.toFixed(3); $('#r-p').textContent = c.p.toFixed(c.p < .1 ? 4 : 3);
+  probe.setAttribute('aria-valuetext', `${name}, Mach ${c.M.toFixed(2)}`);
+  if (!running) draw();
+}
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); draw();
+}
+probe.addEventListener('input', read);
+probe.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); probe.value = (e.clientX - r.left) / r.width * N; read(); } });
+new ResizeObserver(size).observe(cv);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(cv);
+still.addEventListener('change', start);
+size(); read(); start();
+</script>
+</body>
+</html>
