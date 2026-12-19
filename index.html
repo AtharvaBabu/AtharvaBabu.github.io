@@ -68,7 +68,7 @@ tailwind.config = { theme: { extend: {
     background:repeating-linear-gradient(135deg,#1f1e27 0 10px,#24232d 10px 20px); }
 
   .missing ~ span, .thumb:has(.missing) { display:none; }
-  .contain .thumb { background:#fff; }
+  .contain .thumb { background:#1a1a21; }
   .contain .thumb img { object-fit:contain; padding:0 1.5rem; filter:none; }
 
   .filter[aria-pressed="true"] { background:#b39af8; border-color:#b39af8; color:#131318; }
@@ -276,16 +276,6 @@ const MEDIA = 'assets/media/';
    concept:true adds the "Concept study" label and AI-illustration captions.
    Remove it only once the analysis has been run and the numbers are yours. */
 const PROJECTS = [
-  { title:'Auranos 16-Element Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
-    tools:['SolidWorks','MATLAB','Ansys CFD','RPA'],
-    kpis:[['−18%','material and manufacturing cost'],['16','elements'],['Inconel 718','material'],['4.7 MPa','pressure drop']],
-    summary:'Injector array for an oxygen-rich staged-combustion kerolox engine, with orifices sized against RPA cycle targets and checked in CFD for film cooling coverage and pressure drop.',
-    method:['Sized orifices against RPA cycle targets for a 4.7 MPa injector pressure drop with swirl and propellant mixing.',
-      'Built a MATLAB flow solver to map injector requirements across a 4.5 to 10 MPa chamber pressure range.',
-      'Checked pressure drop and film cooling coverage in Ansys CFD on a structured mesh with wall inflation layers.',
-      'Compacted the element to cut material and manufacturing cost by 18%.'],
-    media:[['swirl_injector_cad.png','Single element, section view'],['swirl_injector_array.png','16-element array in the faceplate'],['swirl_injector_cfd.png','Structured mesh and velocity magnitude with gas core'],['swirl_injector_element.png','Single element']] },
-
   { title:'Aeolus LOX/Methane Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
     tools:['SolidWorks','Ansys Fluent','Python','PyVista'],
     kpis:[['0.29 mm','LOX film on the post wall'],['0.111 kg/s','LOX through one element'],['0.021 kg/s','methane through one element'],['56°','spray half-angle at the exit']],
@@ -296,7 +286,7 @@ const PROJECTS = [
       'Checked against inviscid swirl theory (Abramovich): film 0.29 mm vs. 0.31 mm predicted, half-angle 56° vs. 64°, LOX flow 0.111 kg/s vs. 0.144 kg/s.'],
     limits:'Cold flow with no combustion, fixed densities (LOX 1160 kg/m³, methane 36 kg/m³) and no surface tension. LOX flow is 23% below the ideal theory, which ignores losses in the slots. Methane reaches about 300 m/s, fast enough that compressibility would shift its numbers. The mesh is coarse for large-eddy simulation, so spray breakup past the exit is qualitative. The chamber pressure is the Auranos value, and the methane inlets and pressure drop are study assumptions. Results are for one element only: element count and size differ between Auranos and Aeolus.',
     files:[['cad/aeolus_coaxial_swirl_lox_methane.SLDPRT','SolidWorks part'],['cad/aeolus_coaxial_swirl_lox_methane.STEP','STEP']],
-    media:[['aeolus_injector_flow.mp4','Flow tracers along the computed streamlines. Warm colors start in the LOX, blue in the methane. One loop covers 0.16 ms'],['aeolus_injector_streamlines.jpg','Streamlines in the cut-open element'],['aeolus_injector_lox.png','Center section: LOX volume fraction, showing the wall film and open core'],['aeolus_injector_speed.png','Center section: speed'],['aeolus_injector_pressure.png','Center section: pressure above the chamber']] },
+    media:[['aeolus_injector_flow.mp4','Flow tracers along the computed streamlines. Warm colors start in the LOX, blue in the methane. One loop covers 0.16 ms'],['aeolus_injector_cad.png','SolidWorks element, whole and cut open. The round side holes feed methane and the square slots feed LOX'],['aeolus_injector_streamlines.jpg','Streamlines in the cut-open element'],['aeolus_injector_lox.png','Center section: LOX volume fraction, showing the wall film and open core'],['aeolus_injector_speed.png','Center section: speed'],['aeolus_injector_pressure.png','Center section: pressure above the chamber']] },
 
   { title:'Injector Faceplate and Manifold Dome Assembly', cats:['Propulsion','Structures'],
     tools:['SolidWorks','Aluminum','GD&T'],
@@ -305,7 +295,7 @@ const PROJECTS = [
     method:['Laid out the 16-element pattern so the elements cover the chamber inlet evenly.',
       'Integrated the plate into a flange with a full bolt circle around the perimeter.',
       'Fed the array through a manifold dome with a threaded inlet port, refined for even O/F distribution.'],
-    media:[['faceplate_assembly.png','Faceplate and bolted flange'],['manifold_dome.png','Manifold dome'],['faceplate_side.png','Side profile']] },
+    media:[['faceplate_assembly.png','Faceplate and bolted flange'],['manifold_dome.png','Manifold dome'],['faceplate_section.png','Section through the elements, manifolds and inlet'],['faceplate_side.png','Side profile']] },
 
   { title:'2D Axisymmetric Supersonic Nozzle CFD', cats:['CFD / FEA','Propulsion'], layout:'wide',
     tools:['Ansys Fluent','RPA','Redlich-Kwong real gas'],
