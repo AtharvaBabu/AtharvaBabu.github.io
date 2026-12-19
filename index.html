@@ -8,35 +8,39 @@
 <meta property="og:title" content="Atharva Babu | Propulsion, CFD and Structures">
 <meta property="og:description" content="Liquid rocket propulsion, CFD and structures work from Ohio State.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#131318">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131318'/%3E%3Cpath d='M4 7C12 7 11 13 15 13S22 8 28 5V27C22 24 19 19 15 19S12 25 4 25Z' fill='%23a98bf5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#161719">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161719'/%3E%3Cpath d='M4 7C12 7 11 13 15 13S22 8 28 5V27C22 24 19 19 15 19S12 25 4 25Z' fill='%23ba0c2f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<script>
+// Motion is on for everyone unless the visitor pauses it; their choice is remembered
+{ let m = null; try { m = localStorage.getItem('motion'); } catch {}
+  document.documentElement.classList.add('js'); document.documentElement.classList.toggle('calm', m === 'off'); }
+</script>
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
 tailwind.config = { theme: { extend: {
-  colors: { night:'#131318', panel:'#1a1a21', line:'#2e2d38', ink:'#eeecf3', dim:'#a5a2b3', violet:'#b39af8', deep:'#6d4fc4', copper:'#d9905f' },
+  colors: { night:'#161719', panel:'#1f2023', line:'#3a3c40', ink:'#f4f4f5', dim:'#a7b1b7', scarlet:'#ff4d61', deep:'#ba0c2f', copper:'#d9905f' },
   fontFamily: { display:['"Saira Extra Condensed"','Impact','sans-serif'], sans:['Inter','system-ui','sans-serif'], mono:['"JetBrains Mono"','ui-monospace','monospace'] }
 } } };
 </script>
 <style>
-  html { scroll-behavior:smooth; scroll-padding-top:5rem; background:#131318; }
-  body { background:#131318; color:#eeecf3; font-family:Inter,system-ui,sans-serif; }
-  ::selection { background:#6d4fc4; color:#fff; }
-  :focus-visible { outline:2px solid #b39af8; outline-offset:3px; }
+  html { scroll-behavior:smooth; scroll-padding-top:5rem; background:#161719; }
+  body { background:#161719; color:#f4f4f5; font-family:Inter,system-ui,sans-serif; }
+  ::selection { background:#ba0c2f; color:#fff; }
+  :focus-visible { outline:2px solid #ff4d61; outline-offset:3px; }
   h1,h2,h3 { text-wrap:balance; }
 
   .hero { position:relative; overflow:hidden; min-height:calc(100svh - 3.6rem); display:flex; align-items:flex-end; isolation:isolate; }
   .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:45% 80%; z-index:-2; filter:saturate(1.3) brightness(1.15); }
-  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top,#131318 3%,rgba(19,19,24,.8) 26%,rgba(40,24,90,.22) 56%,rgba(30,18,70,.3)); }
-  .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to right,rgba(19,19,24,.3),transparent 40%); }
-  #trail { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:screen; }
-  .hero-in { position:relative; width:100%; padding:6rem 1.25rem 2rem; text-shadow:0 1px 12px rgba(19,19,24,.7); }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top,#161719 3%,rgba(22,23,25,.8) 26%,rgba(60,8,20,.2) 56%,rgba(22,23,25,.35)); }
+  .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to right,rgba(22,23,25,.3),transparent 40%); }
+  .hero-in { position:relative; width:100%; padding:6rem 1.25rem 2rem; text-shadow:0 1px 12px rgba(22,23,25,.7); }
   .hero-in a, .hero-in button { text-shadow:none; }
   .hero h1 { font-family:"Saira Extra Condensed",Impact,sans-serif; font-weight:800; text-transform:uppercase; line-height:.78; font-size:32.5vw; letter-spacing:-.01em; margin:.16em 0 .18em -.02em; text-shadow:none; }
   .hero h1 span { display:block; }
-  .outline-name { color:transparent; -webkit-text-stroke:2px #b39af8; }
+  .outline-name { color:transparent; -webkit-text-stroke:2px #ff4d61; }
   @media (max-width:767px) { .hero video { height:66%; object-position:38% 50%; -webkit-mask-image:linear-gradient(#000 65%,transparent); mask-image:linear-gradient(#000 65%,transparent); } }
   @media (min-width:768px) {
     .hero-in { padding:8rem 2.5rem 2.25rem; }
@@ -46,59 +50,97 @@ tailwind.config = { theme: { extend: {
   }
 
   #probe { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:crosshair; touch-action:pan-y; }
-  .nozzle:focus-within { outline:2px solid #b39af8; outline-offset:3px; }
+  .nozzle:focus-within { outline:2px solid #ff4d61; outline-offset:3px; }
 
-  .card { position:relative; display:flex; flex-direction:column; background:#1a1a21; border:1px solid #2e2d38; transition:border-color .2s; }
-  .card:hover, .card:focus-within { border-color:#b39af8; }
-  .card .open::after { content:""; position:absolute; inset:0; }
+  .eyebrow { width:fit-content; padding:.45rem .9rem; border-left:5px solid #ba0c2f; background:rgba(22,23,25,.72); display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .9rem; font-weight:700; font-size:1.05rem; color:#fff; }
+  .eyebrow span { font-weight:500; color:#d5dade; }
+  .incoming { display:inline-flex; flex-wrap:wrap; align-items:stretch; margin:0 0 1.4rem; font-size:.95rem; background:rgba(22,23,25,.72); border:1px solid rgba(244,244,245,.3); }
+  .incoming b { background:#ba0c2f; color:#fff; padding:.5rem .8rem; }
+  .incoming span { padding:.5rem .9rem; }
+
+  .ticker { overflow:hidden; background:#ba0c2f; color:#fff; font:700 1.5rem/1 "Saira Extra Condensed",Impact,sans-serif; text-transform:uppercase; letter-spacing:.03em; }
+  .ticker div { display:flex; width:max-content; animation:ticker 48s linear infinite; }
+  .ticker:hover div { animation-play-state:paused; }
+  .ticker p { display:flex; flex:none; padding:.85rem 0; }
+  .ticker span { display:flex; align-items:center; white-space:nowrap; }
+  .ticker span::after { content:""; width:.5rem; height:.5rem; margin:0 1.6rem; background:#fff; border-radius:50%; }
+  @keyframes ticker { to { transform:translateX(-50%); } }
+
+  #smoke { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:45; }
+
+  .js [data-r] { opacity:0; transform:translateY(3.5rem); }
+  .js [data-r].in { opacity:1; transform:none; transition:opacity .7s ease-out, transform .8s cubic-bezier(.2,.8,.2,1); }
+
+  .card { position:relative; height:27rem; overflow:hidden; background:#141414; }
+  .card .open::after { content:""; position:absolute; inset:0; z-index:3; }
   .card .open:focus-visible { outline:none; }
-  .card:has(.open:focus-visible) { outline:2px solid #b39af8; outline-offset:3px; }
-  .thumb { position:relative; height:13rem; flex:none; overflow:hidden; background:#24232d; border-bottom:1px solid #2e2d38; }
-  .thumb img, .thumb video { width:100%; height:100%; object-fit:cover; filter:brightness(.88); transition:filter .2s; }
-  .card:hover .thumb img, .card:hover .thumb video { filter:none; }
+  .card:has(.open:focus-visible) { outline:2px solid #ff4d61; outline-offset:3px; }
+  .card::after { content:""; position:absolute; inset:auto 0 0 0; height:4px; background:#ba0c2f; transform:scaleX(0); transform-origin:left; transition:transform .35s ease-out; z-index:2; }
+  .card:hover::after, .card:focus-within::after { transform:scaleX(1); }
+  .thumb { position:absolute; inset:0; }
+  .thumb::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(12,12,14,.96) 16%,rgba(12,12,14,.74) 36%,transparent 64%); }
+  .thumb img, .thumb video { width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .thumb img, .card:hover .thumb video { transform:scale(1.04); }
+  .high .thumb img { height:59%; object-fit:contain; padding:4.4rem 1.2rem 0; }
+  .left .thumb img { object-position:left center; }
+  .body { position:absolute; inset:auto 0 0 0; padding:1.4rem; z-index:1; }
+  .card h3 { margin-top:.4rem; font:700 2.1rem/.95 "Saira Extra Condensed",Impact,sans-serif; text-transform:uppercase; }
+  .sum { margin-top:.7rem; font-size:.9rem; line-height:1.55; color:#cfd5d9; max-width:34rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .kpi { position:absolute; top:1.1rem; right:1.2rem; z-index:1; text-align:right; font-size:.85rem; max-width:13rem; line-height:1.25; text-shadow:0 0 10px #000,0 0 4px #000; }
+  .kpi b { display:block; white-space:nowrap; font:800 3.2rem/.9 "Saira Extra Condensed",Impact,sans-serif; color:#fff; }
+
+  #grid { display:grid; gap:1.1rem; }
+  @media (min-width:640px) { #grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .all .full { grid-column:1/-1; } }
   @media (min-width:1024px) {
-    .all { grid-auto-flow:dense; }
-    .all .split, .all .wide { grid-column:span 2; }
-    .all .wide .thumb { flex:1 0 13rem; }
-    .all .split { flex-direction:row; }
-    .all .split .thumb { width:52%; height:auto; min-height:22rem; border-bottom:0; border-right:1px solid #2e2d38; }
-    .all .split .thumb img, .all .split .thumb video { position:absolute; inset:0; }
+    #grid.all { grid-template-columns:repeat(12,minmax(0,1fr)); gap:1.5rem 1.25rem; }
+    .all .card { height:31rem; }
+    .all .big { grid-column:span 8; } .all .small { grid-column:span 4; height:26rem; }
+    .all .card:nth-child(4n+2) { margin-top:5rem; }                         /* right-hand squares sit low, left-hand ones sit high */
+    .all .card:nth-child(4n+3) { margin-top:0; align-self:start; }
+    .all .card:nth-child(8n+5) { grid-column:span 7; } .all .card:nth-child(8n+6) { grid-column:span 5; }
+    .all .card:nth-child(8n+7) { grid-column:span 5; } .all .card:nth-child(8n+8) { grid-column:span 7; }
+    .all .card.full { grid-column:1/-1; height:24rem; margin-top:0; }
+    .all .big h3, .all .full h3 { font-size:3.2rem; line-height:.88; }
+    .all .side .thumb img, .all .side .thumb video { object-fit:contain; object-position:right center; }
+    .all .side .thumb::after { background:linear-gradient(to right,rgba(16,16,18,.97) 34%,rgba(16,16,18,.55) 52%,transparent 68%); }
+    .all .side .body { width:54%; } .all .side .sum { -webkit-line-clamp:6; }
+    .all .side .kpi { right:auto; left:1.4rem; text-align:left; }
+    .all .side .kpi b { font-size:4.4rem; }
   }
-  .missing { display:grid; place-items:center; width:100%; height:100%; min-height:12rem; color:#a5a2b3; font:400 .8rem "JetBrains Mono",monospace;
-    background:repeating-linear-gradient(135deg,#1f1e27 0 10px,#24232d 10px 20px); }
+  .missing { display:grid; place-items:center; width:100%; height:100%; min-height:12rem; color:#a7b1b7; font:400 .8rem "JetBrains Mono",monospace;
+    background:repeating-linear-gradient(135deg,#1f2023 0 10px,#26282b 10px 20px); }
 
-  .missing ~ span, .thumb:has(.missing) { display:none; }
-  .contain .thumb { background:#1a1a21; }
-  .contain .thumb img { object-fit:contain; padding:0 1.5rem; filter:none; }
+  .filter[aria-pressed="true"] { background:#ba0c2f; border-color:#ba0c2f; color:#fff; }
 
-  .filter[aria-pressed="true"] { background:#b39af8; border-color:#b39af8; color:#131318; }
-
-  dialog { margin:0 0 0 auto; width:min(54rem,100%); max-width:100%; height:100dvh; max-height:100dvh; padding:0; background:#131318; color:#eeecf3; border-left:1px solid #2e2d38; overscroll-behavior:contain; }
+  dialog { margin:0 0 0 auto; width:min(54rem,100%); max-width:100%; height:100dvh; max-height:100dvh; padding:0; background:#161719; color:#f4f4f5; border-left:1px solid #3a3c40; overscroll-behavior:contain; }
   dialog::backdrop { background:rgba(8,7,12,.75); }
   dialog[open] { animation:slide .22s ease-out; }
   @keyframes slide { from { transform:translateX(2rem); opacity:0; } }
   body:has(dialog[open]) { overflow:hidden; }
 
-  @media (prefers-reduced-motion:reduce) {
-    html { scroll-behavior:auto; }
-    *,*::after { animation:none!important; transition:none!important; }
-  }
+  .calm { scroll-behavior:auto; }
+  .calm *, .calm *::after { animation:none!important; transition:none!important; }
+  .calm [data-r] { opacity:1; transform:none; }
+  .calm .card:hover img, .calm .card:hover video { transform:none!important; }
+  .calm .ticker p + p { display:none; }
+  .calm .ticker div { width:auto; } .calm .ticker p { flex-wrap:wrap; justify-content:center; row-gap:.6rem; padding-inline:1rem; }
 </style>
 </head>
 <body class="antialiased">
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-violet focus:px-4 focus:py-2 focus:text-night">Skip to content</a>
+<canvas id="smoke" aria-hidden="true"></canvas>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-scarlet focus:px-4 focus:py-2 focus:text-night">Skip to content</a>
 
 <header class="sticky top-0 z-40 border-b border-line bg-night">
   <nav aria-label="Main" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 md:px-8">
     <a href="#top" class="py-3 font-display text-2xl font-extrabold uppercase">Atharva Babu</a>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu" class="border border-line px-3 py-1.5 text-sm md:hidden">Menu</button>
     <div id="menu" class="hidden w-full flex-col border-t border-line py-2 text-sm text-dim md:flex md:w-auto md:flex-row md:gap-7 md:border-0 md:py-0">
-      <a class="py-2.5 hover:text-violet" href="#about">About</a>
-      <a class="py-2.5 hover:text-violet" href="#experience">Experience</a>
-      <a class="py-2.5 hover:text-violet" href="#projects">Projects</a>
-      <a class="py-2.5 hover:text-violet" href="#skills">Skills</a>
-      <a class="py-2.5 hover:text-violet" href="#interests">Interests</a>
-      <a class="py-2.5 hover:text-violet" href="#contact">Contact</a>
+      <a class="py-2.5 hover:text-scarlet" href="#about">About</a>
+      <a class="py-2.5 hover:text-scarlet" href="#experience">Experience</a>
+      <a class="py-2.5 hover:text-scarlet" href="#projects">Projects</a>
+      <a class="py-2.5 hover:text-scarlet" href="#skills">Skills</a>
+      <a class="py-2.5 hover:text-scarlet" href="#interests">Interests</a>
+      <a class="py-2.5 hover:text-scarlet" href="#contact">Contact</a>
     </div>
   </nav>
 </header>
@@ -106,21 +148,24 @@ tailwind.config = { theme: { extend: {
 <main id="main">
 <section id="top" class="hero">
   <video id="fire" muted loop playsinline preload="auto" poster="assets/media/hotfire_poster.jpg" src="assets/media/hotfire.mp4" aria-label="Static hot-fire of a small liquid rocket engine on an outdoor test stand"></video>
-  <canvas id="trail" aria-hidden="true"></canvas>
   <div class="hero-in">
     <p class="max-w-md text-lg font-medium leading-snug md:text-xl">I design and analyze liquid rocket engine hardware: injectors, chambers, nozzles, and the structures that hold them.</p>
+    <p class="eyebrow mt-6">Lead Propulsion Engineer<span>Buckeye Space Launch Initiative, Liquid Rocket Systems</span></p>
     <h1><span>Atharva</span> <span class="outline-name">Babu</span></h1>
+    <p class="incoming"><b>Incoming</b><span>Bedrock Aerospace, Propulsion and Manufacturing Engineering Intern, UK, Remote</span></p>
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
       <div class="flex flex-wrap gap-3 font-medium">
-        <a href="#projects" class="bg-violet px-5 py-3 text-night hover:bg-ink">See projects</a>
-        <a href="mailto:Atharvab246@gmail.com" class="border border-ink/40 px-5 py-3 hover:border-violet hover:text-violet">Email me</a>
+        <a href="#projects" class="bg-deep px-5 py-3 text-white hover:bg-ink hover:text-night">See projects</a>
+        <a href="mailto:Atharvab246@gmail.com" class="border border-ink/40 px-5 py-3 hover:border-scarlet hover:text-scarlet">Email me</a>
       </div>
       <div class="flex items-center gap-4 text-sm text-ink/80">
-        <button id="pause" class="shrink-0 border border-ink/40 px-3 py-1.5 hover:border-violet">Pause</button>
+        <button id="pause" class="shrink-0 border border-ink/40 px-3 py-1.5 hover:border-scarlet">Pause</button>
       </div>
     </div>
   </div>
 </section>
+
+<div class="ticker" aria-label="What I'm up to"><div><p><span>Leading propulsion for a 3,000 lbf kerosene/LOX engine</span><span>Designing Aeolus, our next LOX/methane engine</span><span>Cooling a GRCop-42 chamber with its own fuel</span><span>Simulating injectors one swirl element at a time</span><span>Hot-firing things on purpose</span><span>Looking after 46 residents</span><span>Dancing with OSU Origins</span><span>Climbing good trees</span></p><p aria-hidden="true"><span>Leading propulsion for a 3,000 lbf kerosene/LOX engine</span><span>Designing Aeolus, our next LOX/methane engine</span><span>Cooling a GRCop-42 chamber with its own fuel</span><span>Simulating injectors one swirl element at a time</span><span>Hot-firing things on purpose</span><span>Looking after 46 residents</span><span>Dancing with OSU Origins</span><span>Climbing good trees</span></p></div></div>
 
 <section aria-label="Aeolus nozzle and current status" class="mx-auto max-w-6xl px-5 pt-6 md:px-8">
   <figure class="mt-4 border border-line bg-panel">
@@ -132,7 +177,7 @@ tailwind.config = { theme: { extend: {
     <dl class="grid grid-cols-2 border-t border-line font-mono text-sm sm:grid-cols-3 lg:grid-cols-6">
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Station</dt><dd id="r-st"></dd></div>
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Area ratio A/A*</dt><dd id="r-a"></dd></div>
-      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Mach</dt><dd id="r-m" class="text-violet"></dd></div>
+      <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Mach</dt><dd id="r-m" class="text-scarlet"></dd></div>
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Gas speed</dt><dd id="r-v"></dd></div>
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Pressure</dt><dd id="r-p"></dd></div>
       <div class="px-4 py-3"><dt class="text-xs text-dim">T/T₀</dt><dd id="r-t"></dd></div>
@@ -141,7 +186,7 @@ tailwind.config = { theme: { extend: {
   </figure>
 
   <dl class="mt-4 grid border border-line text-sm sm:grid-cols-2 lg:grid-cols-4">
-    <div class="border-b border-line px-4 py-3 sm:border-r lg:border-b-0"><dt class="text-dim">Now</dt><dd>Propulsion intern, Bedrock Aerospace</dd></div>
+    <div class="border-b border-line px-4 py-3 sm:border-r lg:border-b-0"><dt class="text-dim">Incoming</dt><dd>Propulsion intern, Bedrock Aerospace</dd></div>
     <div class="border-b border-line px-4 py-3 lg:border-b-0 lg:border-r"><dt class="text-dim">Engine</dt><dd>Auranos, staged-combustion kerolox</dd></div>
     <div class="border-b border-line px-4 py-3 sm:border-b-0 sm:border-r"><dt class="text-dim">Tested</dt><dd>Waterflow and 3,000 lbf hot-fire</dd></div>
     <div class="px-4 py-3"><dt class="text-dim">Columbus, OH</dt><dd><time id="clock" class="font-mono">Eastern Time</time></dd></div>
@@ -174,15 +219,15 @@ tailwind.config = { theme: { extend: {
   <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Experience</h2>
   <ol class="mt-8 divide-y divide-line border-y border-line">
     <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
-      <div><h3 class="text-xl font-semibold">Bedrock Aerospace</h3><p class="mt-1">Propulsion Manufacturing Engineering Intern</p><p class="mt-2 font-mono text-sm text-dim">Oct 2026 to present, remote</p></div>
-      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+      <div><h3 class="text-xl font-semibold">Bedrock Aerospace</h3><p class="mt-1">Propulsion Manufacturing Engineering Intern</p><p class="mt-2 font-mono text-sm text-dim">Oct 2026 to present, remote</p><figure class="mt-6"><video src="assets/media/bedrock_print.mp4" poster="assets/media/bedrock_print_poster.jpg" autoplay muted loop playsinline preload="metadata" class="loop aspect-[80/47] w-full border border-line object-cover" aria-label="Animation of lasers 3D printing four rocket engines, one in Inconel and three in copper"></video><figcaption class="mt-2 text-sm text-dim">Engines printing layer by layer. Animation: <a class="underline underline-offset-4 hover:text-scarlet" href="https://bedrockaerospace.com/" target="_blank" rel="noopener">Bedrock Aerospace</a></figcaption></figure></div>
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-scarlet">
         <li>Design thrust chambers in SolidWorks for 3D-printed Inconel and copper liquid rocket engines from 0.3 kN to 15 kN, built by DMLS laser powder bed fusion.</li>
         <li>Run OpenFOAM simulations of regenerative cooling, flow and thermal behavior, then iterate injector, chamber, throat and nozzle geometry for manufacturability.</li>
       </ul>
     </li>
     <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
       <div><h3 class="text-xl font-semibold">Buckeye Space Launch Initiative</h3><p class="mt-1">Propulsion Lead, Thrust Chamber Assembly</p><p class="mt-2 font-mono text-sm text-dim">Jan 2026 to present, Columbus, OH</p><figure class="mt-6 max-w-64"><img src="assets/media/IMG_7587.jpeg" data-fallback loading="lazy" alt="Metal thrust chamber with a bolted flange, threaded bosses and a ribbed throat, standing on a lab desk" class="aspect-square w-full border border-line object-cover"><figcaption class="mt-2 text-sm text-dim">Thrust chamber hardware on the bench.</figcaption></figure></div>
-      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-scarlet">
         <li>Lead thrust chamber assembly design: coaxial swirl injectors, manifold dome, faceplate and nozzle, in aluminum, GRCop-42 and Inconel 718 with a YSZ coating.</li>
         <li>Supported waterflow testing and a 3,000 lbf hot-fire.</li>
         <li>Built a MATLAB solver for chamber mass flow (4.0 kg/s) and pressure drop across a 2.8 to 10 MPa chamber pressure range.</li>
@@ -191,14 +236,14 @@ tailwind.config = { theme: { extend: {
     </li>
     <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
       <div><h3 class="text-xl font-semibold">Formula Buckeyes, Ohio State FSAE</h3><p class="mt-1">Structures Designer</p><p class="mt-2 font-mono text-sm text-dim">Aug 2025 to May 2026, Columbus, OH</p></div>
-      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-scarlet">
         <li>Designed a parametric 40-member AISI 4130 steel space frame with SolidWorks weldments.</li>
         <li>Ran beam FEA in NX Nastran and SolidWorks under a 200 N·m torsion load, raising stiffness 46% to 1,680 N·m/deg at 28.6 kg.</li>
       </ul>
     </li>
     <li class="grid gap-4 py-8 md:grid-cols-[2fr_3fr] md:gap-14">
       <div><h3 class="text-xl font-semibold">Stanford University</h3><p class="mt-1">Summer Research Intern</p><p class="mt-2 font-mono text-sm text-dim">Jun 2024 to Aug 2024, Stanford, CA</p></div>
-      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">
+      <ul class="list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-scarlet">
         <li>Benchmarked Distributional Soft Actor-Critic variants (IQN and QR-DQN combined with SAC) in Python and C++ across 5 MuJoCo environments.</li>
         <li>Co-authored the resulting SHTEM 2024 paper on distributional reinforcement learning.</li>
       </ul>
@@ -208,10 +253,10 @@ tailwind.config = { theme: { extend: {
 
 <section id="projects" class="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32">
   <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Projects</h2>
-  <p class="mt-4 max-w-prose leading-relaxed text-dim">Completed work comes first. Entries marked <span class="text-copper">Concept study</span> are design proposals: their numbers are targets and assumptions, not results, and their images are illustrations.</p>
+  <p class="mt-4 max-w-prose leading-relaxed text-dim">Pick one to see how I did it, what I found and where it falls short.</p>
   <div id="filters" role="group" aria-label="Filter projects by category" class="mt-7 flex flex-wrap gap-2 text-sm"></div>
   <p id="count" role="status" class="sr-only"></p>
-  <div id="grid" class="all mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  <div id="grid" class="all mt-8"></div>
   <noscript><p class="mt-6 text-dim">Project details need JavaScript. Email me and I'll send the PDF portfolio.</p></noscript>
 </section>
 
@@ -252,10 +297,10 @@ tailwind.config = { theme: { extend: {
 <section id="contact" class="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
   <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">Contact</h2>
   <p class="mt-4 max-w-prose text-dim">Hiring for propulsion, CFD or structures, or want to talk through a project? Email is best.</p>
-  <a href="mailto:Atharvab246@gmail.com" class="mt-6 inline-block break-all text-2xl font-semibold tracking-tight text-violet underline decoration-deep underline-offset-8 hover:decoration-violet sm:text-4xl">Atharvab246@gmail.com</a>
+  <a href="mailto:Atharvab246@gmail.com" class="mt-6 inline-block break-all text-2xl font-semibold tracking-tight text-scarlet underline decoration-deep underline-offset-8 hover:decoration-scarlet sm:text-4xl">Atharvab246@gmail.com</a>
   <div class="mt-8 flex gap-6">
-    <a class="underline decoration-line underline-offset-4 hover:text-violet" href="https://www.linkedin.com/in/atharvababu" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="underline decoration-line underline-offset-4 hover:text-violet" href="https://github.com/AtharvaBabu" target="_blank" rel="noopener">GitHub</a>
+    <a class="underline decoration-line underline-offset-4 hover:text-scarlet" href="https://www.linkedin.com/in/atharvababu" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="underline decoration-line underline-offset-4 hover:text-scarlet" href="https://github.com/AtharvaBabu" target="_blank" rel="noopener">GitHub</a>
   </div>
 </section>
 </main>
@@ -265,7 +310,7 @@ tailwind.config = { theme: { extend: {
 <dialog id="detail" aria-labelledby="d-title">
   <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-night px-5 py-3 md:px-8">
     <p id="d-cats" class="text-sm text-dim"></p>
-    <button id="d-close" class="border border-line px-3 py-1.5 text-sm hover:border-violet hover:text-violet">Close</button>
+    <button id="d-close" class="border border-line px-3 py-1.5 text-sm hover:border-scarlet hover:text-scarlet">Close</button>
   </div>
   <div id="d-body" class="px-5 pb-16 pt-8 md:px-8"></div>
 </dialog>
@@ -277,7 +322,7 @@ const MEDIA = 'assets/media/';
    concept:true adds the "Concept study" label and AI-illustration captions.
    Remove it only once the analysis has been run and the numbers are yours. */
 const PROJECTS = [
-  { title:'Aeolus LOX/Methane Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
+  { title:'Aeolus LOX/Methane Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], size:'big', pos:'side',
     tools:['SolidWorks','Ansys Fluent','Python','PyVista'],
     kpis:[['0.29 mm','LOX film on the post wall'],['0.111 kg/s','LOX through one element'],['0.021 kg/s','methane through one element'],['56°','spray half-angle at the exit']],
     summary:'Transient two-fluid simulation of one swirl element for Aeolus, the LOX/methane engine in concept design now. LOX spins down the center post as a thin film around an open core, and methane swirls around it in the outer annulus.',
@@ -289,18 +334,7 @@ const PROJECTS = [
     files:[['cad/aeolus_coaxial_swirl_lox_methane.SLDPRT','SolidWorks part'],['cad/aeolus_coaxial_swirl_lox_methane.STEP','STEP']],
     media:[['aeolus_injector_flow.mp4','Flow tracers along the computed streamlines. Warm colors start in the LOX, blue in the methane. One loop covers 0.16 ms'],['aeolus_injector_cad.png','SolidWorks element, whole and cut open. The round side holes feed methane and the square slots feed LOX'],['aeolus_injector_streamlines.jpg','Streamlines in the cut-open element'],['aeolus_injector_lox.png','Center section: LOX volume fraction, showing the wall film and open core'],['aeolus_injector_speed.png','Center section: speed'],['aeolus_injector_pressure.png','Center section: pressure above the chamber']] },
 
-  { title:'Auranos Kerosene/LOX Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
-    tools:['SolidWorks','Ansys Fluent','Python','PyVista'],
-    kpis:[['0.58 mm','LOX film on the post wall'],['1.0 MPa','LOX pressure drop, 20% of chamber'],['0.16 MPa','kerosene pressure drop'],['31°','LOX spray half-angle']],
-    summary:'Transient two-liquid simulation of one Auranos swirl element at the engine design flow. LOX spins down the center post as a thin film around an open core, and kerosene swirls around it in the outer annulus.',
-    method:['Set the flow for one of 16 elements from the engine design point: 5 MPa chamber, 2.84 kg/s LOX and 1.16 kg/s kerosene, with 10% of the fuel held back for film cooling.',
-      'Solved LOX, kerosene and chamber gas together in Ansys Fluent, tracking the liquid surfaces with volume-of-fluid.',
-      'Checked against swirl theory: LOX film 0.58 mm vs. 0.58 mm predicted, LOX pressure drop 1.0 MPa vs. 0.88 MPa, swirl angle in the post 47° vs. 54°.',
-      'Design finding: 16 elements give the LOX side its 20% pressure drop target. The kerosene side gets only about 3%, so its ports should shrink to roughly 40% of their current area.'],
-    limits:'Cold flow with no combustion. The LOX pressure drop was still rising slowly when the run ended, and the liquid flow at the exit had not fully settled. Kerosene pressure drop is about twice the simple theory value (0.075 MPa). Simulation only, not measured test data.',
-    media:[['auranos_injector_streamlines.jpg','Streamlines in the cut-open element'],['auranos_injector_propellants.png','Center section: LOX and kerosene'],['auranos_injector_speed.png','Center section: speed'],['auranos_injector_pressure.png','Center section: pressure above the chamber']] },
-
-  { title:'Auranos Injector Faceplate and Manifold', cats:['Propulsion','CFD / FEA','Structures'],
+  { title:'Auranos Injector Faceplate and Manifold', cats:['Propulsion','CFD / FEA','Structures'], size:'small', pos:'high',
     tools:['SolidWorks','Ansys Fluent','Python','Aluminum','GD&T'],
     kpis:[['±0.5%','LOX flow spread across 16 elements'],['±0.15%','kerosene flow spread'],['5.5%','of fuel through the film cooling holes'],['452 °C','average hot face, middle heating case']],
     summary:'Aluminum faceplate and dome that seat all 16 swirl elements. Simulated for how evenly it feeds them, how hot it gets and where it is stressed.',
@@ -312,40 +346,7 @@ const PROJECTS = [
     limits:'The heat and stress results depend on assumed inputs: 6061-T6 aluminum, kerosene at 570 K (from the cooling simulation) and estimated gas heating. The average hot face is 325 °C in the low case. The stress model is linear and steady-state, so it overstates peak stress once the metal yields. The kerosene split assumes even flow in from the cooling jacket. Simulation only, not measured test data.',
     media:[['faceplate_assembly.png','Faceplate and bolted flange'],['auranos_feed_lox.png','LOX feed: speed in the ring and at the element ports, with each element against the average'],['auranos_feed_kerosene.png','Kerosene feed: speed at the element ports, with each element against the average'],['auranos_plate_temp_section.jpg','Plate temperature, middle heating case'],['auranos_plate_temp_face.jpg','Hot face temperature, middle heating case'],['auranos_plate_stress_section.jpg','Stress from heat and pressure, middle heating case'],['auranos_plate_stress_pressure.jpg','Stress from pressure alone, on a smaller 0 to 60 MPa scale'],['manifold_dome.png','Manifold dome'],['faceplate_section.png','Section through the elements, manifolds and inlet'],['faceplate_side.png','Side profile']] },
 
-  { title:'2D Axisymmetric Supersonic Nozzle CFD', cats:['CFD / FEA','Propulsion'], layout:'wide',
-    tools:['Ansys Fluent','RPA','Redlich-Kwong real gas'],
-    kpis:[['~3.24 km/s','peak velocity'],['60%','bell contour'],['Captured','Mach diamonds']],
-    summary:'Transient density-based simulation used to check RPA nozzle performance and resolve the shock structure downstream of the exit.',
-    method:['Used a density-based transient solver for high-speed flow and shock capture.',
-      'Modeled real-gas behavior with Redlich-Kwong density and a piecewise-linear specific heat.',
-      'Shortened the contour to a 60% bell to reduce material.',
-      'Derived maximum uncooled wall temperatures to set cooling requirements.',
-      "Compared against a teammate's steady-state ideal-gas simulations."],
-    media:[['nozzle_mach_diamonds.png','Velocity magnitude and Mach diamonds'],['nozzle_mesh.png','Segmented nozzle mesh in Fluent']] },
-
-  { title:'FSAE Tube Frame Chassis Torsion FEA', cats:['Structures','CFD / FEA'],
-    tools:['SolidWorks Weldments','NX Nastran'],
-    kpis:[['+46%','torsional stiffness'],['1,680 N·m/deg','from 1,150'],['200 N·m','torsion couple'],['28.6 kg','AISI 4130']],
-    summary:'Parametric 40-member space frame, iterated through floor and hoop triangulation and ranked by stiffness-to-weight.',
-    method:['Drove wheelbase, track width and hoop heights by equations in a parametric 3D sketch.',
-      'Generated the weldment and cut list from 4130 members, trimmed at every joint.',
-      'Fixed the rear bulkhead and applied equal and opposite vertical loads at the front corners.',
-      'Computed stiffness from corner deflections: twist = atan(Δδ / track), k = T / twist.'],
-    limits:'Static beam model with idealized rigid joints. No weld or joint compliance, and no dynamic loading.',
-    media:[['fsae_spaceframe_fea.png','Axial and bending stress under 200 N·m torsion'],['fsae_displacement.png','Vertical displacement, deformation exaggerated'],['fsae_weldment.png','40-member weldment frame']] },
-
-  { title:'NACA 2412 Vortex-Lattice Solver', cats:['CFD / FEA','ML / Software'], layout:'wide', fit:'contain',
-    tools:['Python','NumPy','Matplotlib'],
-    kpis:[['6.28/rad','lift slope, within 0.1% of 2π'],['−2.06°','zero-lift angle'],['2.05×10⁶','Reynolds number']],
-    summary:'Airfoil solver written from scratch in Python and validated against thin-airfoil theory.',
-    method:['Generated NACA 4-digit geometry analytically with cosine-spaced panels.',
-      'Placed a bound vortex at each quarter-chord and enforced flow tangency at the three-quarter-chord point.',
-      'Solved for panel circulation, then lift by Kutta-Joukowski and the chordwise loading.',
-      'Estimated profile drag (Cd₀ = 0.0051) with a flat-plate and form-factor build-up.'],
-    limits:'Potential-flow theory with no stall or separation model. Profile drag is an empirical estimate, not a boundary-layer solve.',
-    media:[['naca2412_profile.png','NACA 2412 section'],['naca2412_vlm_plots.png','Lift coefficient vs. angle of attack'],['naca2412_loading.png','Loading distribution at α = 5°']] },
-
-  { title:'Auranos Regenerative and Film Cooling', cats:['Propulsion','CFD / FEA'],
+  { title:'Auranos Regenerative and Film Cooling', cats:['Propulsion','CFD / FEA'], size:'small', cover:'regen_card.jpg', pos:'high',
     tools:['SolidWorks','Ansys Fluent','Python','GRCop-42'],
     kpis:[['836 K','peak wall temperature with film'],['151 K','cooler than with no film'],['0.53 MPa','channel pressure drop, 0.9 MPa target'],['573 K','kerosene leaving the channels']],
     summary:'Cooling for the Auranos kerosene/LOX thrust chamber, designed and manufactured by our team in GRCop-42. Kerosene runs through 47 helical channels in the chamber wall before it is injected, and a film of fuel protects the inside of the wall.',
@@ -356,7 +357,52 @@ const PROJECTS = [
       'Design finding: the kerosene side of the wall reaches about 814 K without soot, hot enough that fuel deposits in the channels are a risk.'],
     limits:'Assumes 3,600 K gas, kerosene entering at 300 K, 10 µm channel roughness and no soot on the wall. A typical soot layer would lower the peak to about 710 K. The film is modeled as vapor, and the pressure drop leaves out the manifolds. Simulation only, not measured test data.',
     media:[['auranos_regen_wall.jpg','Chamber cutaway: wall and kerosene temperature with 5.5% film'],['auranos_regen_channels.jpg','Kerosene temperature in the 47 helical channels'],['auranos_film_cooling.png','Gas temperature with no film, 5.5% and 10% film'],['auranos_wall_temperature.png','Wall temperature along the chamber for each film flow']] },
-  { title:'Transient Cryo Chilldown and Feedline Model', cats:['Propulsion','CFD / FEA'], layout:'wide',
+
+  { title:'Auranos Kerosene/LOX Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], size:'big', pos:'side',
+    tools:['SolidWorks','Ansys Fluent','Python','PyVista'],
+    kpis:[['0.58 mm','LOX film on the post wall'],['1.0 MPa','LOX pressure drop, 20% of chamber'],['0.16 MPa','kerosene pressure drop'],['31°','LOX spray half-angle']],
+    summary:'Transient two-liquid simulation of one Auranos swirl element at the engine design flow. LOX spins down the center post as a thin film around an open core, and kerosene swirls around it in the outer annulus.',
+    method:['Set the flow for one of 16 elements from the engine design point: 5 MPa chamber, 2.84 kg/s LOX and 1.16 kg/s kerosene, with 10% of the fuel held back for film cooling.',
+      'Solved LOX, kerosene and chamber gas together in Ansys Fluent, tracking the liquid surfaces with volume-of-fluid.',
+      'Checked against swirl theory: LOX film 0.58 mm vs. 0.58 mm predicted, LOX pressure drop 1.0 MPa vs. 0.88 MPa, swirl angle in the post 47° vs. 54°.',
+      'Design finding: 16 elements give the LOX side its 20% pressure drop target. The kerosene side gets only about 3%, so its ports should shrink to roughly 40% of their current area.'],
+    limits:'Cold flow with no combustion. The LOX pressure drop was still rising slowly when the run ended, and the liquid flow at the exit had not fully settled. Kerosene pressure drop is about twice the simple theory value (0.075 MPa). Simulation only, not measured test data.',
+    media:[['auranos_injector_streamlines.jpg','Streamlines in the cut-open element'],['auranos_injector_propellants.png','Center section: LOX and kerosene'],['auranos_injector_speed.png','Center section: speed'],['auranos_injector_pressure.png','Center section: pressure above the chamber']] },
+
+  { title:'2D Axisymmetric Supersonic Nozzle CFD', cats:['CFD / FEA','Propulsion'], size:'big', cover:'nozzle_card.jpg', pos:'left',
+    tools:['Ansys Fluent','RPA','Redlich-Kwong real gas'],
+    kpis:[['~3.24 km/s','peak velocity'],['60%','bell contour'],['Captured','Mach diamonds']],
+    summary:'Transient density-based simulation used to check RPA nozzle performance and resolve the shock structure downstream of the exit.',
+    method:['Used a density-based transient solver for high-speed flow and shock capture.',
+      'Modeled real-gas behavior with Redlich-Kwong density and a piecewise-linear specific heat.',
+      'Shortened the contour to a 60% bell to reduce material.',
+      'Derived maximum uncooled wall temperatures to set cooling requirements.',
+      "Compared against a teammate's steady-state ideal-gas simulations."],
+    media:[['nozzle_mach_diamonds.png','Velocity in the nozzle and plume, with Mach diamonds'],['nozzle_mesh.png','Fluent mesh: the nozzle, and a close-up at the throat']] },
+
+  { title:'FSAE Tube Frame Chassis Torsion FEA', cats:['Structures','CFD / FEA'], size:'small', cover:'fsae_card.jpg', pos:'high',
+    tools:['SolidWorks Weldments','NX Nastran'],
+    kpis:[['+46%','torsional stiffness'],['1,680 N·m/deg','from 1,150'],['200 N·m','torsion couple'],['28.6 kg','AISI 4130']],
+    summary:'Parametric 40-member space frame, iterated through floor and hoop triangulation and ranked by stiffness-to-weight.',
+    method:['Drove wheelbase, track width and hoop heights by equations in a parametric 3D sketch.',
+      'Generated the weldment and cut list from 4130 members, trimmed at every joint.',
+      'Fixed the rear bulkhead and applied equal and opposite vertical loads at the front corners.',
+      'Computed stiffness from corner deflections: twist = atan(Δδ / track), k = T / twist.'],
+    limits:'Static beam model with idealized rigid joints. No weld or joint compliance, and no dynamic loading.',
+    media:[['fsae_spaceframe_fea.png','Axial and bending stress under 200 N·m torsion'],['fsae_displacement.png','Vertical displacement, deformation exaggerated'],['fsae_weldment.png','40-member weldment frame']] },
+
+  { title:'NACA 2412 Vortex-Lattice Solver', cats:['CFD / FEA','ML / Software'], size:'small', cover:'naca_card.jpg', pos:'high',
+    tools:['Python','NumPy','Matplotlib'],
+    kpis:[['6.28/rad','lift slope, within 0.1% of 2π'],['−2.06°','zero-lift angle'],['2.05×10⁶','Reynolds number']],
+    summary:'Airfoil solver written from scratch in Python and validated against thin-airfoil theory.',
+    method:['Generated NACA 4-digit geometry analytically with cosine-spaced panels.',
+      'Placed a bound vortex at each quarter-chord and enforced flow tangency at the three-quarter-chord point.',
+      'Solved for panel circulation, then lift by Kutta-Joukowski and the chordwise loading.',
+      'Estimated profile drag (Cd₀ = 0.0051) with a flat-plate and form-factor build-up.'],
+    limits:'Potential-flow theory with no stall or separation model. Profile drag is an empirical estimate, not a boundary-layer solve.',
+    media:[['naca2412_profile.png','NACA 2412 section'],['naca2412_vlm_plots.png','Lift coefficient vs. angle of attack'],['naca2412_loading.png','Loading distribution at α = 5°']] },
+
+  { title:'Transient Cryo Chilldown and Feedline Model', cats:['Propulsion','CFD / FEA'], size:'big', cover:'chilldown_card.jpg',
     tools:['Python','Numba','CoolProp'],
     kpis:[['12%','average error against NASA test data'],['13.6 s','fastest chilldown, 14.2 s target'],['~30%','less LOX with a thinner tube wall'],['7.0 MPa','water hammer peak, instant valve close']],
     summary:'A 1D simulation I wrote of liquid oxygen chilling a warm feedline before ignition: how long it takes, how much LOX it burns through, and how hard the line gets hit when the valve shuts.',
@@ -369,29 +415,7 @@ const PROJECTS = [
     paper:'https://ntrs.nasa.gov/citations/20150011066', paperLabel:'NASA test data and correlations (Darr et al.)',
     media:[['chilldown_wall_map.png','Tube wall temperature along the line over time. The white line marks 100 K'],['chilldown_validation.png','Simulated against measured quench times'],['chilldown_bleed_tradeoff.png','Chilldown time and LOX used, for two tube walls'],['chilldown_wall_history.png','Wall temperature at three points: slow film boiling, then a sudden quench'],['chilldown_water_hammer.png','Peak pressure against valve closing time']] },
 
-  { title:'Injector Dome and Bolted Flange Thermo-Structural FEA', cats:['CFD / FEA','Structures'], concept:true,
-    tools:['Ansys Mechanical','Inconel 718'],
-    kpis:[['35 MPa','combined pressure and preload case'],['482 MPa','von Mises allowance'],['2.1','target safety factor'],['1.42M','planned hex-dominant elements']],
-    summary:'Proposed static and bolt-preload model of the dome joint under peak chamber pressure and cryogenic thermal soak.',
-    method:['Apply bolt preload first, then pressure, then the cryogenic temperature field as separate load steps.',
-      'Refine the mesh at bolt-hole bosses and the flange fillet until peak stress converges.',
-      'Compare the baseline with chamfered rib transitions, aiming for a 19% cut in local peak stress.',
-      'Check the flange fillet for fatigue over the expected number of firings.'],
-    limits:'The stress allowance comes from the target safety factor on room-temperature Inconel 718 yield strength.',
-    media:[['injector_dome_fea.jpg','Injector dome stress contours']] },
-
-  { title:'Buckeye Vertical Carbon Fiber Monocoque', cats:['Structures','CFD / FEA'], concept:true,
-    tools:['SolidWorks','Ansys ACP','Prepreg CFRP'],
-    kpis:[['3,420 N·m/deg','stiffness target'],['21.4 kg','shell mass target'],['−25%','vs. steel space frame']],
-    summary:'Proposed carbon fiber replacement for the 28.6 kg steel frame, with bonded 7075-T6 suspension inserts and titanium fasteners.',
-    method:['Build the 2×2 twill laminate in Ansys ACP, with ply drop-offs away from the suspension pickups.',
-      'Run the same torsion case as the steel frame for a direct stiffness comparison.',
-      'Use the Tsai-Wu failure index to size plies for torsion and front-impact load paths.',
-      'Test bonded insert coupons in pull-out before committing to a layup.'],
-    limits:'Laminate allowables would need coupon testing, and the layup would need to meet FSAE structural equivalency rules.',
-    media:[['buckeye_cf_chassis.jpg','Monocoque chassis']] },
-
-  { title:'Distributional Soft Actor-Critic Benchmark', cats:['ML / Software'], fit:'contain',
+  { title:'Distributional Soft Actor-Critic Benchmark', cats:['ML / Software'], size:'full', pos:'side',
     tools:['Python','MuJoCo','OpenAI Gymnasium'],
     kpis:[['5','simulated robots tested'],['2','distributional variants run against SAC'],['30,000','training steps, longest runs']],
     summary:'Stanford SHTEM 2024 research on reinforcement learning. Our team of five tested whether an agent that learns the full spread of possible rewards, not only the average, beats standard Soft Actor-Critic (SAC).',
@@ -419,18 +443,17 @@ const video = (f, attrs) => `<video src="${MEDIA + f}" poster="${MEDIA + f.repla
 
 /* ---------- Grid and filters ---------- */
 const CATS = ['All','Propulsion','CFD / FEA','Structures','ML / Software'];
-$('#filters').innerHTML = list(CATS, c => `<button class="filter border border-line px-3.5 py-2 hover:border-violet" aria-pressed="${c==='All'}" data-cat="${c}">${c}</button>`);
+$('#filters').innerHTML = list(CATS, c => `<button class="filter border border-line px-3.5 py-2 hover:border-scarlet" aria-pressed="${c==='All'}" data-cat="${c}">${c}</button>`);
 
 $('#grid').innerHTML = list(PROJECTS, (p, i) => {
-  p.i = i;
-  return `<article class="card ${p.layout || ''} ${p.fit || ''}" data-i="${i}">
-    <div class="thumb">${p.media[0] ? isVid(p.media[0][0]) ? video(p.media[0][0], 'aria-hidden="true" tabindex="-1"') : `<img data-fallback loading="lazy" src="${MEDIA + p.media[0][0]}" alt="">` : missing}
-      ${p.concept && p.media[0] ? '<span class="absolute bottom-2 left-2 bg-night px-2 py-1 text-xs text-copper">Illustration</span>' : ''}</div>
-    <div class="flex flex-1 flex-col p-5">
-      <p class="text-sm text-dim">${p.concept ? badge + ', ' : ''}${p.cats.join(', ')}</p>
-      <h3 class="mt-2 font-display text-3xl font-bold uppercase leading-[.95]"><button class="open text-left">${p.title}</button></h3>
-      <p class="mt-3 text-sm leading-relaxed text-dim">${p.summary}</p>
-      <p class="mt-auto pt-6"><span class="block font-display text-6xl font-extrabold leading-[.85] ${p.concept ? 'text-copper' : 'text-violet'}">${p.kpis[0][0]}</span><span class="mt-2 block text-sm">${p.kpis[0][1]}</span></p>
+  const f = p.cover || p.media[0][0];
+  return `<article class="card ${p.size} ${p.pos || ''}" data-i="${i}" data-r>
+    <div class="thumb">${isVid(f) ? video(f, 'aria-hidden="true" tabindex="-1"') : `<img data-fallback loading="lazy" src="${MEDIA + f}" alt="">`}</div>
+    <p class="kpi"><b>${p.kpis[0][0]}</b><span>${p.kpis[0][1]}</span></p>
+    <div class="body">
+      <p class="text-sm font-medium text-scarlet">${p.concept ? badge + ', ' : ''}${p.cats.join(', ')}</p>
+      <h3><button class="open text-left">${p.title}</button></h3>
+      <p class="sum">${p.summary}</p>
     </div></article>`;
 });
 
@@ -457,15 +480,15 @@ $('#grid').addEventListener('click', e => {
     <h2 id="d-title" class="font-display text-5xl font-extrabold uppercase leading-[.9] md:text-6xl">${p.title}</h2>
     <p class="mt-4 max-w-prose text-lg leading-relaxed">${p.summary}</p>
     ${p.concept ? '<p class="mt-5 border border-copper/50 px-4 py-3 text-sm leading-relaxed">This is a design proposal. The numbers are targets and assumptions, not simulation or test results.</p>' : ''}
-    <dl class="mt-7 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-${p.kpis.length}">${list(p.kpis, (k, i) => `<div class="flex flex-col-reverse justify-end bg-panel p-4 ${p.kpis.length === 3 && i === 2 ? 'col-span-2 sm:col-span-1' : ''}"><dt class="mt-1 text-sm text-dim">${k[1]}</dt><dd class="font-mono ${p.concept ? 'text-copper' : 'text-violet'}">${k[0]}</dd></div>`)}</dl>
+    <dl class="mt-7 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-${p.kpis.length}">${list(p.kpis, (k, i) => `<div class="flex flex-col-reverse justify-end bg-panel p-4 ${p.kpis.length === 3 && i === 2 ? 'col-span-2 sm:col-span-1' : ''}"><dt class="mt-1 text-sm text-dim">${k[1]}</dt><dd class="font-mono ${p.concept ? 'text-copper' : 'text-scarlet'}">${k[0]}</dd></div>`)}</dl>
     ${h(p.concept ? 'Planned method' : 'Method')}
-    <ul class="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">${list(p.method, m => `<li>${m}</li>`)}</ul>
+    <ul class="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-scarlet">${list(p.method, m => `<li>${m}</li>`)}</ul>
     ${p.limits ? h(p.concept ? 'Assumptions and open issues' : 'Limitations') + `<p class="mt-3 max-w-prose leading-relaxed text-dim">${p.limits}</p>` : ''}
     ${h('Tools')}<p class="mt-3 text-dim">${p.tools.join(', ')}</p>
-    ${p.paper ? h('Source') + `<p class="mt-3"><a class="underline underline-offset-4 hover:text-violet" href="${p.paper}" target="_blank" rel="noopener">${p.paperLabel || 'Read the paper (PDF)'}</a></p>` : ''}
-    ${p.files ? h('CAD files') + `<p class="mt-3 flex flex-wrap gap-x-5 gap-y-2">${list(p.files, ([u, t]) => `<a class="underline underline-offset-4 hover:text-violet" href="${u}" download>${t}</a>`)}</p>` : ''}
+    ${p.paper ? h('Source') + `<p class="mt-3"><a class="underline underline-offset-4 hover:text-scarlet" href="${p.paper}" target="_blank" rel="noopener">${p.paperLabel || 'Read the paper (PDF)'}</a></p>` : ''}
+    ${p.files ? h('CAD files') + `<p class="mt-3 flex flex-wrap gap-x-5 gap-y-2">${list(p.files, ([u, t]) => `<a class="underline underline-offset-4 hover:text-scarlet" href="${u}" download>${t}</a>`)}</p>` : ''}
     ${p.media.length ? h(p.concept ? 'Illustration' : 'Figures') + `<div class="mt-4 grid gap-5 sm:grid-cols-2">${list(p.media, ([f, cap], i) => `
-      <figure class="${i === 0 ? 'sm:col-span-2' : ''}">${isVid(f) ? video(f, `controls aria-label="${cap}" class="max-h-[30rem] w-full border border-line bg-panel object-contain"`) : `<a href="${MEDIA + f}" target="_blank" rel="noopener" class="block border border-line bg-panel hover:border-violet"><img data-fallback src="${MEDIA + f}" alt="${cap}" class="${i === 0 ? 'max-h-[30rem]' : 'h-56'} w-full object-contain"></a>`}
+      <figure class="${i === 0 ? 'sm:col-span-2' : ''}">${isVid(f) ? video(f, `controls aria-label="${cap}" class="max-h-[30rem] w-full border border-line bg-panel object-contain"`) : `<a href="${MEDIA + f}" target="_blank" rel="noopener" class="block border border-line bg-panel hover:border-scarlet"><img data-fallback src="${MEDIA + f}" alt="${cap}" class="${i === 0 ? 'max-h-[30rem]' : 'h-56'} w-full object-contain"></a>`}
       <figcaption class="mt-2 text-sm text-dim">${cap}${p.concept ? '. AI-generated illustration, not solver output.' : ''}</figcaption></figure>`)}</div>` : ''}`;
   dlg.showModal(); dlg.scrollTop = 0;
 });
@@ -477,34 +500,65 @@ const setMenu = open => { $('#menu').classList.toggle('hidden', !open); $('#menu
 $('#menuBtn').addEventListener('click', () => setMenu($('#menu').classList.contains('hidden')));
 $('#menu').addEventListener('click', e => { if (e.target.matches('a')) setMenu(false); });
 
-/* ---------- Hero: hot-fire video and cursor exhaust trail ---------- */
+/* ---------- Hero: hot-fire video ---------- */
+const calm = () => document.documentElement.classList.contains('calm');
 {
-  const hero = $('#top'), fire = $('#fire'), tv = $('#trail'), tc = tv.getContext('2d'), btn = $('#pause');
-  const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  let puffs = [], w, h, live = false, paused = false, seen = true;
-  const fit = () => { w = tv.width = tv.clientWidth; h = tv.height = tv.clientHeight; };
-  new ResizeObserver(fit).observe(tv); fit();
-  const loop = () => {
-    tc.clearRect(0, 0, w, h);
-    puffs = puffs.filter(p => (p.life -= .016) > 0);
-    for (const p of puffs) {
-      p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy += (Math.random() - .5) * .25; p.r += .55;
-      const g = tc.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r), a = p.life * p.life * .5;
-      g.addColorStop(0, `hsla(${p.life > .75 ? 28 : 262} 90% ${p.life > .75 ? 70 : 62}% / ${a})`); g.addColorStop(1, 'hsla(262 90% 50% / 0)');
-      tc.fillStyle = g; tc.beginPath(); tc.arc(p.x, p.y, p.r, 0, 7); tc.fill();
-    }
-    (live = puffs.length > 0) && requestAnimationFrame(loop);
+  const fire = $('#fire'), btn = $('#pause'); let seen = true;
+  const sync = () => {
+    calm() || !seen ? fire.pause() : fire.play().catch(() => {});
+    document.querySelectorAll('.thumb video, .loop').forEach(v => { v.autoplay = !calm(); calm() ? v.pause() : v.play().catch(() => {}); });
+    btn.textContent = calm() ? 'Play' : 'Pause'; btn.classList.toggle('bg-deep', calm());
   };
-  hero.addEventListener('pointermove', e => {
-    if (paused) return;
-    const b = tv.getBoundingClientRect();
-    for (let i = 0; i < 3 && puffs.length < 220; i++) puffs.push({ x:e.clientX - b.left, y:e.clientY - b.top, vx:-5 - Math.random() * 5, vy:(Math.random() - .5) * 1.6, r:4 + Math.random() * 5, life:1 });
-    if (!live) { live = true; requestAnimationFrame(loop); }
+  btn.addEventListener('click', () => {
+    document.documentElement.classList.toggle('calm'); try { localStorage.setItem('motion', calm() ? 'off' : 'on'); } catch {}
+    sync(); dispatchEvent(new Event('motion'));
   });
-  const sync = () => { paused || !seen ? fire.pause() : fire.play().catch(() => {}); btn.textContent = paused ? 'Play hot-fire' : 'Pause'; btn.classList.toggle('bg-violet', paused); btn.classList.toggle('text-night', paused); };
-  btn.addEventListener('click', () => { paused = !paused; sync(); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(hero);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe($('#top'));
   sync();
+}
+
+/* ---------- Cursor smoke: keeps rising while the mouse rests. Mouse only, off when motion is paused and from the nozzle section down ---------- */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const sc = $('#smoke'), sx = sc.getContext('2d');
+  const puff = rgb => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(.45, `rgba(${rgb},.4)`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; };
+  const hot = puff('225,30,60'), gray = puff('205,210,214');
+  let ps = [], mx = 0, my = 0, lx = 0, ly = 0, on = false, run = false, last = 0, owed = 0;
+  const end = $('.nozzle').closest('figure'), above = () => my < end.getBoundingClientRect().top;   // smoke stops at the nozzle section
+  const wake = () => { if (on && !run && above()) { lx = mx; ly = my; run = true; last = performance.now(); requestAnimationFrame(step); } };
+  addEventListener('scroll', wake, { passive:true });
+  const fit = () => { sc.width = innerWidth; sc.height = innerHeight; }; addEventListener('resize', fit); fit();
+  const step = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; sx.clearRect(0, 0, sc.width, sc.height);
+    if (on && above() && !calm()) {
+      const moved = Math.hypot(mx - lx, my - ly); owed += dt * 38 + moved * .09;
+      for (const n = Math.min(14, owed | 0); owed >= 1 && n; owed--) {
+        if (ps.length > 190) { owed = 0; break; }
+        const k = Math.random(); ps.push({ x:lx + (mx - lx) * k + Math.random() * 6 - 3, y:ly + (my - ly) * k + 6, vx:Math.random() * 18 - 9, vy:-30 - Math.random() * 34, r:4 + Math.random() * 4, t:0, d:1.5 + Math.random() * 1.1, w:Math.random() * 6 });
+      }
+    }
+    lx = mx; ly = my; ps = ps.filter(p => (p.t += dt) < p.d);
+    for (const p of ps) {
+      const a = p.t / p.d; p.x += (p.vx + Math.sin(p.t * 3 + p.w) * 16) * dt; p.y += p.vy * dt; p.r += 17 * dt;
+      const s = p.r * 2, put = (im, al) => { if (al > .004) { sx.globalAlpha = al; sx.drawImage(im, p.x - p.r, p.y - p.r, s, s); } };
+      put(gray, Math.min(1, p.t * 6) * (1 - a) ** 1.6 * .24); put(hot, Math.max(0, 1 - a * 3.2) * .4);
+    }
+    sx.globalAlpha = 1;
+    (run = (on && above() && !calm()) || ps.length > 0) && requestAnimationFrame(step);
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY; if (!on) { lx = mx; ly = my; on = true; }
+    wake();
+  }, { passive:true });
+  document.documentElement.addEventListener('pointerleave', () => on = false);
+}
+
+/* ---------- Scroll reveals ---------- */
+{
+  document.querySelectorAll('main section:not(.hero) > h2, main section:not(.hero) > p, #about figure, #about h2, #about p, #about dl, #experience li, .nozzle, #skills dl > div, #interests article, #contact > *').forEach(e => e.closest('[data-r]') || (e.dataset.r = ''));
+  const io = new IntersectionObserver(es => { let n = 0; for (const e of es) if (e.isIntersecting) { e.target.style.transitionDelay = `${n++ * .09}s`; e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('[data-r]').forEach(e => io.observe(e));
 }
 
 /* ---------- Clock ---------- */
@@ -528,12 +582,11 @@ const ST = Array.from({ length: N + 1 }, (_, i) => {
 const at = x => ST[Math.max(0, Math.min(N, Math.round(x * N)))];
 
 const cv = $('#flow'), cx = cv.getContext('2d'), probe = $('#probe');
-const still = matchMedia('(prefers-reduced-motion:reduce)');
 let W, H, K, X0, visible = true, running = false;   // K = px per inch
 const seed = () => Math.random() * 1.84 - .92;
 const parts = Array.from({ length: 210 }, () => ({ x: Math.random(), s: seed() }));
 const PX = x => X0 + x * LEN * K, Y = (x, s) => H / 2 + s * WALL[Math.max(0, Math.min(N, Math.round(x * N)))] * K;
-const hue = (M, a) => { const k = Math.min(1, M / 3.2); return `hsla(${262 - k * 8},${55 + k * 35}%,${40 + k * 40}%,${a})`; };
+const hue = (M, a) => { const k = Math.min(1, M / 3.2); return `hsla(352,${6 + k * 88}%,${72 - k * 14}%,${a})`; };
 
 function draw() {
   cx.clearRect(0, 0, W, H);
@@ -551,20 +604,20 @@ function draw() {
     for (let j = 0; j <= 6; j++) { const x = Math.max(0, q.x - len * j / 6); cx.lineTo(PX(x), Y(x, q.s)); }
     cx.stroke();
   }
-  cx.strokeStyle = '#eeecf3'; cx.lineWidth = 2;
+  cx.strokeStyle = '#f4f4f5'; cx.lineWidth = 2;
   for (const s of [-1, 1]) { cx.beginPath(); for (const c of ST) cx.lineTo(PX(c.x), Y(c.x, s)); cx.stroke(); }
   cx.beginPath(); cx.moveTo(PX(0), Y(0, -1)); cx.lineTo(PX(0), Y(0, 1)); cx.stroke();
-  const ex = ST[CAD_EXIT].x; cx.lineWidth = 1; cx.strokeStyle = '#eeecf355'; cx.setLineDash([4, 5]);
+  const ex = ST[CAD_EXIT].x; cx.lineWidth = 1; cx.strokeStyle = '#f4f4f555'; cx.setLineDash([4, 5]);
   cx.beginPath(); cx.moveTo(PX(ex), Y(ex, -1)); cx.lineTo(PX(ex), Y(ex, 1)); cx.stroke(); cx.setLineDash([]); cx.lineWidth = 2;
   const c = ST[probe.value];
-  cx.strokeStyle = '#d9905f'; cx.beginPath(); cx.moveTo(PX(c.x), Y(c.x, -1)); cx.lineTo(PX(c.x), Y(c.x, 1)); cx.stroke();
+  cx.strokeStyle = '#ffffff'; cx.beginPath(); cx.moveTo(PX(c.x), Y(c.x, -1)); cx.lineTo(PX(c.x), Y(c.x, 1)); cx.stroke();
 }
 function frame() {
-  if (!visible || still.matches) { running = false; return; }
+  if (!visible || calm()) { running = false; return; }
   for (const q of parts) { q.x += at(q.x).v * .0032 + .0003; if (q.x > 1) { q.x = 0; q.s = seed(); } }
   draw(); requestAnimationFrame(frame);
 }
-function start() { if (!running && !still.matches) { running = true; requestAnimationFrame(frame); } }
+function start() { if (!running && !calm()) { running = true; requestAnimationFrame(frame); } }
 function read() {
   const c = ST[probe.value];
   const i = +probe.value, name = i === 0 ? 'Injector face' : i === IT ? 'Throat' : i === CAD_EXIT ? 'Exit' : i > CAD_EXIT ? 'Extended' : i > IT ? 'Diverging' : WALL[i] > WALL[0] - .002 ? 'Chamber' : 'Converging';
@@ -583,7 +636,7 @@ probe.addEventListener('input', read);
 probe.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); probe.value = (e.clientX - r.left - X0) / (LEN * K) * N; read(); } });
 new ResizeObserver(size).observe(cv);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(cv);
-still.addEventListener('change', start);
+addEventListener('motion', start);
 size(); read(); start();
 </script>
 </body>
