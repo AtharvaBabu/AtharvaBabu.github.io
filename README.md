@@ -34,7 +34,7 @@ To edit a project, change its entry in the `PROJECTS` array in `index.html`. `co
 | Spray half-angle at the exit | 56 deg | 64 deg |
 | Methane flow | 0.021 kg/s | not compared |
 
-Cold flow: no combustion, compressibility or surface tension, and the mesh is coarse for large-eddy simulation. The chamber pressure is the Auranos value. The methane inlets (six, 0.8 mm) and the methane pressure drop are assumptions. Do not scale these to a full engine: element count and size differ between Auranos and Aeolus.
+Cold flow: no combustion, compressibility or surface tension, and the mesh is coarse for large-eddy simulation. The run used 4.8 MPa in the chamber, above the current concept-stage Aeolus target of 3 MPa. The methane inlets (six, 0.8 mm) and the methane pressure drop are assumptions. Do not scale these to a full engine: element count and size differ between Auranos and Aeolus.
 
 ## Deploy in the browser (no Git needed)
 

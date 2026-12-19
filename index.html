@@ -137,7 +137,7 @@ tailwind.config = { theme: { extend: {
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Pressure</dt><dd id="r-p"></dd></div>
       <div class="px-4 py-3"><dt class="text-xs text-dim">T/T₀</dt><dd id="r-t"></dd></div>
     </dl>
-    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Drawn to scale from the Aeolus CAD up to the dashed line, the real exit; past it the curve is extended for display. Solved live with ideal quasi-1D isentropic relations at 4.8 MPa chamber pressure and 9.02 kg/s, γ = 1.20 assumed.</figcaption>
+    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Drawn to scale from the Aeolus CAD up to the dashed line, the real exit; past it the curve is extended for display. Solved live with ideal quasi-1D isentropic relations at the engine's concept-stage targets of 3 MPa chamber pressure and 6.25 kg/s for 16 kN of thrust, γ = 1.20 assumed.</figcaption>
   </figure>
 
   <dl class="mt-4 grid border border-line text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -279,12 +279,12 @@ const PROJECTS = [
   { title:'Aeolus LOX/Methane Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
     tools:['SolidWorks','Ansys Fluent','Python','PyVista'],
     kpis:[['0.29 mm','LOX film on the post wall'],['0.111 kg/s','LOX through one element'],['0.021 kg/s','methane through one element'],['56°','spray half-angle at the exit']],
-    summary:'Transient two-fluid simulation of one swirl element for Aeolus, the LOX/methane engine in build now. LOX spins down the center post as a thin film around an open core, and methane swirls around it in the outer annulus.',
+    summary:'Transient two-fluid simulation of one swirl element for Aeolus, the LOX/methane engine in concept design now. LOX spins down the center post as a thin film around an open core, and methane swirls around it in the outer annulus.',
     method:['Added six 0.8 mm tangential methane inlets to the swirl element in SolidWorks, turning the same way as the four LOX slots.',
       'Meshed the LOX and methane passages with 1.0 million cells and ran large-eddy simulation with volume-of-fluid interface tracking at 1 µs steps in Ansys Fluent.',
       'Set a 4.8 MPa chamber with pressure drops of 4.7 MPa for LOX and 2.0 MPa for methane.',
       'Checked against inviscid swirl theory (Abramovich): film 0.29 mm vs. 0.31 mm predicted, half-angle 56° vs. 64°, LOX flow 0.111 kg/s vs. 0.144 kg/s.'],
-    limits:'Cold flow with no combustion, fixed densities (LOX 1160 kg/m³, methane 36 kg/m³) and no surface tension. LOX flow is 23% below the ideal theory, which ignores losses in the slots. Methane reaches about 300 m/s, fast enough that compressibility would shift its numbers. The mesh is coarse for large-eddy simulation, so spray breakup past the exit is qualitative. The chamber pressure is the Auranos value, and the methane inlets and pressure drop are study assumptions. Results are for one element only: element count and size differ between Auranos and Aeolus.',
+    limits:'Cold flow with no combustion, fixed densities (LOX 1160 kg/m³, methane 36 kg/m³) and no surface tension. LOX flow is 23% below the ideal theory, which ignores losses in the slots. Methane reaches about 300 m/s, fast enough that compressibility would shift its numbers. The mesh is coarse for large-eddy simulation, so spray breakup past the exit is qualitative. The run used 4.8 MPa in the chamber, above the current Aeolus target of 3 MPa, and the methane inlets and both pressure drops are study assumptions. Results are for one element only: element count and size differ between Auranos and Aeolus.',
     files:[['cad/aeolus_coaxial_swirl_lox_methane.SLDPRT','SolidWorks part'],['cad/aeolus_coaxial_swirl_lox_methane.STEP','STEP']],
     media:[['aeolus_injector_flow.mp4','Flow tracers along the computed streamlines. Warm colors start in the LOX, blue in the methane. One loop covers 0.16 ms'],['aeolus_injector_cad.png','SolidWorks element, whole and cut open. The round side holes feed methane and the square slots feed LOX'],['aeolus_injector_streamlines.jpg','Streamlines in the cut-open element'],['aeolus_injector_lox.png','Center section: LOX volume fraction, showing the wall film and open core'],['aeolus_injector_speed.png','Center section: speed'],['aeolus_injector_pressure.png','Center section: pressure above the chamber']] },
 
@@ -332,13 +332,13 @@ const PROJECTS = [
 
   { title:'Helical Regenerative Cooling Channels for Auranos', cats:['Propulsion','CFD / FEA'], concept:true,
     tools:['Ansys Fluent (CHT)','GRCop-42','MATLAB','Python'],
-    kpis:[['72','helical channels'],['< 920 K','wall temperature limit'],['< 6.8%','pressure drop budget'],['12.4 kg/s','assumed coolant flow']],
+    kpis:[['72','helical channels'],['< 920 K','wall temperature limit'],['0.9 MPa','pressure drop budget'],['1.16 kg/s','kerosene coolant flow']],
     summary:'Proposed conjugate heat transfer study comparing straight axial channels with variable-aspect-ratio helical channels in a GRCop-42 liner.',
     method:['Set the hot-gas boundary condition from a Bartz estimate, then couple it to a 3D conjugate model of one channel pitch.',
       'Sweep throat fin thickness and channel width against wall temperature and coolant pressure drop.',
       'Track coolant-side wall temperature for boiling and coking margin at the throat.',
-      'Reject any layout over 920 K at the wall or over the 6.8% pressure drop budget.'],
-    limits:"The 12.4 kg/s coolant flow is an uprated case. It exceeds the engine's current 9.02 kg/s total chamber flow, so channel sizing would need rescaling for today's operating point.",
+      'Reject any layout over 920 K at the wall or over the 0.9 MPa pressure drop budget.'],
+    limits:"Assumes all 1.16 kg/s of the engine's kerosene passes through the jacket at a 5 MPa chamber pressure. The channel count and wall limit are starting points that still need checking at this flow.",
     media:[] },
 
   { title:'Injector Dome and Bolted Flange Thermo-Structural FEA', cats:['CFD / FEA','Structures'], concept:true,
@@ -482,9 +482,9 @@ const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-U
 tick(); setInterval(tick, 1000);
 
 /* ---------- Nozzle: quasi-1D isentropic flow ---------- */
-// Auranos inner wall radius in inches, 201 even stations. 0 to CAD_EXIT is sampled from the CAD spline, the rest continues the curve for display
+// Aeolus inner wall radius in inches, 201 even stations. 0 to CAD_EXIT is sampled from the CAD spline, the rest continues the curve for display
 const WALL = [2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.903,2.895,2.880,2.860,2.833,2.799,2.758,2.710,2.653,2.587,2.510,2.420,2.320,2.218,2.117,2.016,1.915,1.816,1.729,1.653,1.587,1.529,1.479,1.435,1.399,1.368,1.344,1.324,1.311,1.302,1.299,1.309,1.340,1.388,1.436,1.483,1.531,1.577,1.624,1.670,1.715,1.760,1.805,1.849,1.893,1.936,1.979,2.022,2.064,2.106,2.147,2.188,2.229,2.269,2.309,2.348,2.387,2.426,2.464,2.502,2.539,2.576,2.612,2.649,2.684,2.719,2.755,2.789,2.824,2.857,2.891,2.924,2.956,2.988,3.020,3.052,3.083,3.114,3.144,3.174,3.203,3.232,3.261,3.290,3.318,3.345,3.373,3.400,3.426,3.452,3.478,3.504,3.529,3.553,3.578,3.602,3.626,3.649,3.672,3.695,3.717,3.740,3.761,3.783,3.804,3.824,3.845,3.865,3.885,3.904,3.923,3.942,3.960,3.978,3.996,4.013,4.030,4.047,4.063,4.079,4.095,4.110,4.125,4.140,4.154,4.168,4.181,4.195,4.208,4.220,4.232,4.244,4.256,4.267,4.278,4.289,4.299,4.309,4.318,4.327,4.336,4.345,4.353,4.361,4.368,4.376,4.382,4.389,4.395,4.401,4.406,4.411,4.416,4.421,4.425,4.429,4.432,4.435,4.438];
-const G = 1.2, N = 200, IT = 72, CAD_EXIT = 131, LEN = 20.228, RT = WALL[IT], PC = 4.8e6, MDOT = 9.02;
+const G = 1.2, N = 200, IT = 72, CAD_EXIT = 131, LEN = 20.228, RT = WALL[IT], PC = 3e6, MDOT = 6.25;
 const CSTAR = PC * Math.PI * (RT * .0254) ** 2 / MDOT;                                  // m/s, from chamber pressure, throat and mass flow
 const A0 = CSTAR * G * (2 / (G + 1)) ** ((G + 1) / (2 * (G - 1)));                      // stagnation speed of sound
 const areaRatio = M => (2 / (G + 1) * (1 + (G - 1) / 2 * M * M)) ** ((G + 1) / (2 * (G - 1))) / M;
