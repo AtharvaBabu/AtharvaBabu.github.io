@@ -54,14 +54,15 @@ tailwind.config = { theme: { extend: {
   .card .open:focus-visible { outline:none; }
   .card:has(.open:focus-visible) { outline:2px solid #b39af8; outline-offset:3px; }
   .thumb { position:relative; height:13rem; flex:none; overflow:hidden; background:#24232d; border-bottom:1px solid #2e2d38; }
-  .thumb img { width:100%; height:100%; object-fit:cover; filter:brightness(.88); transition:filter .2s; }
-  .card:hover .thumb img { filter:none; }
+  .thumb img, .thumb video { width:100%; height:100%; object-fit:cover; filter:brightness(.88); transition:filter .2s; }
+  .card:hover .thumb img, .card:hover .thumb video { filter:none; }
   @media (min-width:1024px) {
+    .all { grid-auto-flow:dense; }
     .all .split, .all .wide { grid-column:span 2; }
     .all .wide .thumb { flex:1 0 13rem; }
     .all .split { flex-direction:row; }
     .all .split .thumb { width:52%; height:auto; min-height:22rem; border-bottom:0; border-right:1px solid #2e2d38; }
-    .all .split .thumb img { position:absolute; inset:0; }
+    .all .split .thumb img, .all .split .thumb video { position:absolute; inset:0; }
   }
   .missing { display:grid; place-items:center; width:100%; height:100%; min-height:12rem; color:#a5a2b3; font:400 .8rem "JetBrains Mono",monospace;
     background:repeating-linear-gradient(135deg,#1f1e27 0 10px,#24232d 10px 20px); }
@@ -285,6 +286,18 @@ const PROJECTS = [
       'Compacted the element to cut material and manufacturing cost by 18%.'],
     media:[['swirl_injector_cad.png','Single element, section view'],['swirl_injector_array.png','16-element array in the faceplate'],['swirl_injector_cfd.png','Structured mesh and velocity magnitude with gas core'],['swirl_injector_element.png','Single element']] },
 
+  { title:'Aeolus LOX/Methane Coaxial Swirl Injector', cats:['Propulsion','CFD / FEA'], layout:'split',
+    tools:['SolidWorks','Ansys Fluent','Python','PyVista'],
+    kpis:[['0.29 mm','LOX film on the post wall'],['0.111 kg/s','LOX through one element'],['0.021 kg/s','methane through one element'],['56°','spray half-angle at the exit']],
+    summary:'Transient two-fluid simulation of one swirl element for Aeolus, the LOX/methane engine in build now. LOX spins down the center post as a thin film around an open core, and methane swirls around it in the outer annulus.',
+    method:['Added six 0.8 mm tangential methane inlets to the swirl element in SolidWorks, turning the same way as the four LOX slots.',
+      'Meshed the LOX and methane passages with 1.0 million cells and ran large-eddy simulation with volume-of-fluid interface tracking at 1 µs steps in Ansys Fluent.',
+      'Set a 4.8 MPa chamber with pressure drops of 4.7 MPa for LOX and 2.0 MPa for methane.',
+      'Checked against inviscid swirl theory (Abramovich): film 0.29 mm vs. 0.31 mm predicted, half-angle 56° vs. 64°, LOX flow 0.111 kg/s vs. 0.144 kg/s.'],
+    limits:'Cold flow with no combustion, fixed densities (LOX 1160 kg/m³, methane 36 kg/m³) and no surface tension. LOX flow is 23% below the ideal theory, which ignores losses in the slots. Methane reaches about 300 m/s, fast enough that compressibility would shift its numbers. The mesh is coarse for large-eddy simulation, so spray breakup past the exit is qualitative. The chamber pressure is the Auranos value, and the methane inlets and pressure drop are study assumptions. Results are for one element only: element count and size differ between Auranos and Aeolus.',
+    files:[['cad/aeolus_coaxial_swirl_lox_methane.SLDPRT','SolidWorks part'],['cad/aeolus_coaxial_swirl_lox_methane.STEP','STEP']],
+    media:[['aeolus_injector_flow.mp4','Flow tracers along the computed streamlines. Warm colors start in the LOX, blue in the methane. One loop covers 0.16 ms'],['aeolus_injector_streamlines.jpg','Streamlines in the cut-open element'],['aeolus_injector_lox.png','Center section: LOX volume fraction, showing the wall film and open core'],['aeolus_injector_speed.png','Center section: speed'],['aeolus_injector_pressure.png','Center section: pressure above the chamber']] },
+
   { title:'Injector Faceplate and Manifold Dome Assembly', cats:['Propulsion','Structures'],
     tools:['SolidWorks','Aluminum','GD&T'],
     kpis:[['16','elements in one plate'],['Bolted','full-perimeter flange'],['Threaded','dome inlet']],
@@ -382,6 +395,9 @@ const swap = img => { console.warn('Missing media:', img.getAttribute('src')); i
 document.addEventListener('error', e => { if (e.target.matches?.('img[data-fallback]')) swap(e.target); }, true);
 document.querySelectorAll('img[data-fallback]').forEach(i => { if (i.complete && !i.naturalWidth) swap(i); });
 
+const isVid = f => f.endsWith('.mp4');
+const video = (f, attrs) => `<video src="${MEDIA + f}" poster="${MEDIA + f.replace('.mp4', '_poster.jpg')}" autoplay muted loop playsinline preload="metadata" ${attrs}></video>`;
+
 /* ---------- Grid and filters ---------- */
 const CATS = ['All','Propulsion','CFD / FEA','Structures','ML / Software'];
 $('#filters').innerHTML = list(CATS, c => `<button class="filter border border-line px-3.5 py-2 hover:border-violet" aria-pressed="${c==='All'}" data-cat="${c}">${c}</button>`);
@@ -389,7 +405,7 @@ $('#filters').innerHTML = list(CATS, c => `<button class="filter border border-l
 $('#grid').innerHTML = list(PROJECTS, (p, i) => {
   p.i = i;
   return `<article class="card ${p.layout || ''} ${p.fit || ''}" data-i="${i}">
-    <div class="thumb">${p.media[0] ? `<img data-fallback loading="lazy" src="${MEDIA + p.media[0][0]}" alt="">` : missing}
+    <div class="thumb">${p.media[0] ? isVid(p.media[0][0]) ? video(p.media[0][0], 'aria-hidden="true" tabindex="-1"') : `<img data-fallback loading="lazy" src="${MEDIA + p.media[0][0]}" alt="">` : missing}
       ${p.concept && p.media[0] ? '<span class="absolute bottom-2 left-2 bg-night px-2 py-1 text-xs text-copper">Illustration</span>' : ''}</div>
     <div class="flex flex-1 flex-col p-5">
       <p class="text-sm text-dim">${p.concept ? badge + ', ' : ''}${p.cats.join(', ')}</p>
@@ -427,8 +443,9 @@ $('#grid').addEventListener('click', e => {
     <ul class="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-dim marker:text-violet">${list(p.method, m => `<li>${m}</li>`)}</ul>
     ${p.limits ? h(p.concept ? 'Assumptions and open issues' : 'Limitations') + `<p class="mt-3 max-w-prose leading-relaxed text-dim">${p.limits}</p>` : ''}
     ${h('Tools')}<p class="mt-3 text-dim">${p.tools.join(', ')}</p>
+    ${p.files ? h('CAD files') + `<p class="mt-3 flex flex-wrap gap-x-5 gap-y-2">${list(p.files, ([u, t]) => `<a class="underline underline-offset-4 hover:text-violet" href="${u}" download>${t}</a>`)}</p>` : ''}
     ${p.media.length ? h(p.concept ? 'Illustration' : 'Figures') + `<div class="mt-4 grid gap-5 sm:grid-cols-2">${list(p.media, ([f, cap], i) => `
-      <figure class="${i === 0 ? 'sm:col-span-2' : ''}"><a href="${MEDIA + f}" target="_blank" rel="noopener" class="block border border-line bg-panel hover:border-violet"><img data-fallback src="${MEDIA + f}" alt="${cap}" class="${i === 0 ? 'max-h-[30rem]' : 'h-56'} w-full object-contain"></a>
+      <figure class="${i === 0 ? 'sm:col-span-2' : ''}">${isVid(f) ? video(f, `controls aria-label="${cap}" class="max-h-[30rem] w-full border border-line bg-panel object-contain"`) : `<a href="${MEDIA + f}" target="_blank" rel="noopener" class="block border border-line bg-panel hover:border-violet"><img data-fallback src="${MEDIA + f}" alt="${cap}" class="${i === 0 ? 'max-h-[30rem]' : 'h-56'} w-full object-contain"></a>`}
       <figcaption class="mt-2 text-sm text-dim">${cap}${p.concept ? '. AI-generated illustration, not solver output.' : ''}</figcaption></figure>`)}</div>` : ''}`;
   dlg.showModal(); dlg.scrollTop = 0;
 });
