@@ -122,12 +122,12 @@ tailwind.config = { theme: { extend: {
   </div>
 </section>
 
-<section aria-label="Auranos nozzle and current status" class="mx-auto max-w-6xl px-5 pt-6 md:px-8">
+<section aria-label="Aeolus nozzle and current status" class="mx-auto max-w-6xl px-5 pt-6 md:px-8">
   <figure class="mt-4 border border-line bg-panel">
-    <h2 class="border-b border-line px-4 py-3 font-display text-2xl font-extrabold uppercase">Auranos 2D Interactive Nozzle</h2>
+    <h2 class="border-b border-line px-4 py-3 font-display text-2xl font-extrabold uppercase">Aeolus 2D Interactive Nozzle</h2>
     <div class="nozzle relative aspect-[2.24]">
       <canvas id="flow" class="h-full w-full" aria-hidden="true"></canvas>
-      <input id="probe" type="range" min="0" max="200" value="72" aria-label="Axial station along the Auranos nozzle">
+      <input id="probe" type="range" min="0" max="200" value="72" aria-label="Axial station along the Aeolus nozzle">
     </div>
     <dl class="grid grid-cols-2 border-t border-line font-mono text-sm sm:grid-cols-3 lg:grid-cols-6">
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Station</dt><dd id="r-st"></dd></div>
@@ -137,7 +137,7 @@ tailwind.config = { theme: { extend: {
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Pressure</dt><dd id="r-p"></dd></div>
       <div class="px-4 py-3"><dt class="text-xs text-dim">T/T₀</dt><dd id="r-t"></dd></div>
     </dl>
-    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Drawn to scale from the Auranos CAD up to the dashed line, the real exit; past it the curve is extended for display. Solved live with ideal quasi-1D isentropic relations at 4.8 MPa chamber pressure and 9.02 kg/s, γ = 1.20 assumed.</figcaption>
+    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Drawn to scale from the Aeolus CAD up to the dashed line, the real exit; past it the curve is extended for display. Solved live with ideal quasi-1D isentropic relations at 4.8 MPa chamber pressure and 9.02 kg/s, γ = 1.20 assumed.</figcaption>
   </figure>
 
   <dl class="mt-4 grid border border-line text-sm sm:grid-cols-2 lg:grid-cols-4">
