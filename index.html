@@ -124,9 +124,9 @@ tailwind.config = { theme: { extend: {
 <section aria-label="Auranos nozzle and current status" class="mx-auto max-w-6xl px-5 pt-6 md:px-8">
   <figure class="mt-4 border border-line bg-panel">
     <h2 class="border-b border-line px-4 py-3 font-display text-2xl font-extrabold uppercase">Auranos 2D Interactive Nozzle</h2>
-    <div class="nozzle relative h-52 sm:h-80 md:h-[27rem]">
+    <div class="nozzle relative aspect-[2.24]">
       <canvas id="flow" class="h-full w-full" aria-hidden="true"></canvas>
-      <input id="probe" type="range" min="0" max="200" value="90" aria-label="Axial station along the Auranos nozzle">
+      <input id="probe" type="range" min="0" max="200" value="72" aria-label="Axial station along the Auranos nozzle">
     </div>
     <dl class="grid grid-cols-2 border-t border-line font-mono text-sm sm:grid-cols-3 lg:grid-cols-6">
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Station</dt><dd id="r-st"></dd></div>
@@ -136,7 +136,7 @@ tailwind.config = { theme: { extend: {
       <div class="border-line px-4 py-3 sm:border-r"><dt class="text-xs text-dim">Pressure</dt><dd id="r-p"></dd></div>
       <div class="px-4 py-3"><dt class="text-xs text-dim">T/T₀</dt><dd id="r-t"></dd></div>
     </dl>
-    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Wall contour from the Auranos CAD, drawn to scale. Solved live with ideal quasi-1D isentropic relations at 4.8 MPa chamber pressure and 9.02 kg/s, γ = 1.20 assumed.</figcaption>
+    <figcaption class="border-t border-line px-4 py-2.5 text-sm text-dim">Move along the nozzle to read the flow. Drawn to scale from the Auranos CAD up to the dashed line, the real exit; past it the curve is extended for display. Solved live with ideal quasi-1D isentropic relations at 4.8 MPa chamber pressure and 9.02 kg/s, γ = 1.20 assumed.</figcaption>
   </figure>
 
   <dl class="mt-4 grid border border-line text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -157,7 +157,7 @@ tailwind.config = { theme: { extend: {
     <div>
       <h2 class="font-display text-6xl font-extrabold uppercase leading-none md:text-7xl">About</h2>
       <p class="mt-5 max-w-prose text-lg leading-relaxed">I lead thrust chamber assembly work on Ohio State's liquid rocketry team and work on 3D-printed engines as a propulsion manufacturing intern. I like the part of the job where the cycle analysis, the CFD and the machine shop all have to agree.</p>
-      <p class="mt-4 max-w-prose leading-relaxed text-dim">Outside the lab I'm a Resident Advisor for 46 residents in Park-Stradley Hall, dance on a national-circuit team, make TikToks, and play club volleyball.</p>
+      <p class="mt-4 max-w-prose leading-relaxed text-dim">Outside the lab I'm a Resident Advisor for 46 residents in Park-Stradley Hall, dance on a national-circuit team, create content, and play intramural volleyball.</p>
       <dl class="mt-8 divide-y divide-line border-y border-line">
         <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">Degree</dt><dd>B.S. Aerospace Engineering, minor in Astrophysics and Astronomy</dd></div>
         <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="text-dim">Graduation</dt><dd>Expected May 2028</dd></div>
@@ -475,9 +475,9 @@ const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-U
 tick(); setInterval(tick, 1000);
 
 /* ---------- Nozzle: quasi-1D isentropic flow ---------- */
-// Auranos inner wall radius in inches, 201 even stations from injector face to exit, sampled from the CAD spline
-const WALL = [2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.904,2.899,2.892,2.883,2.870,2.855,2.838,2.817,2.794,2.767,2.737,2.704,2.667,2.627,2.582,2.532,2.477,2.417,2.351,2.285,2.218,2.152,2.085,2.019,1.953,1.887,1.822,1.764,1.710,1.660,1.616,1.574,1.537,1.502,1.471,1.442,1.417,1.394,1.374,1.356,1.341,1.329,1.318,1.310,1.304,1.301,1.299,1.304,1.317,1.339,1.371,1.402,1.434,1.465,1.496,1.527,1.557,1.588,1.618,1.649,1.678,1.708,1.738,1.767,1.796,1.826,1.854,1.883,1.912,1.940,1.968,1.996,2.024,2.052,2.079,2.107,2.134,2.161,2.187,2.214,2.240,2.267,2.293,2.319,2.345,2.370,2.396,2.421,2.446,2.471,2.496,2.520,2.545,2.569,2.593,2.617,2.640,2.664,2.687,2.710,2.733,2.756,2.779,2.801,2.824,2.846,2.868,2.890,2.911,2.933,2.954,2.975,2.996,3.017,3.038,3.058,3.079,3.099,3.119,3.139,3.158,3.178,3.197,3.216,3.235,3.254,3.273,3.292,3.310,3.328,3.346,3.364,3.382,3.399,3.417,3.434,3.451];
-const G = 1.2, N = 200, IT = 110, LEN = 13.245, RT = WALL[IT], PC = 4.8e6, MDOT = 9.02;
+// Auranos inner wall radius in inches, 201 even stations. 0 to CAD_EXIT is sampled from the CAD spline, the rest continues the curve for display
+const WALL = [2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.906,2.903,2.895,2.880,2.860,2.833,2.799,2.758,2.710,2.653,2.587,2.510,2.420,2.320,2.218,2.117,2.016,1.915,1.816,1.729,1.653,1.587,1.529,1.479,1.435,1.399,1.368,1.344,1.324,1.311,1.302,1.299,1.309,1.340,1.388,1.436,1.483,1.531,1.577,1.624,1.670,1.715,1.760,1.805,1.849,1.893,1.936,1.979,2.022,2.064,2.106,2.147,2.188,2.229,2.269,2.309,2.348,2.387,2.426,2.464,2.502,2.539,2.576,2.612,2.649,2.684,2.719,2.755,2.789,2.824,2.857,2.891,2.924,2.956,2.988,3.020,3.052,3.083,3.114,3.144,3.174,3.203,3.232,3.261,3.290,3.318,3.345,3.373,3.400,3.426,3.452,3.478,3.504,3.529,3.553,3.578,3.602,3.626,3.649,3.672,3.695,3.717,3.740,3.761,3.783,3.804,3.824,3.845,3.865,3.885,3.904,3.923,3.942,3.960,3.978,3.996,4.013,4.030,4.047,4.063,4.079,4.095,4.110,4.125,4.140,4.154,4.168,4.181,4.195,4.208,4.220,4.232,4.244,4.256,4.267,4.278,4.289,4.299,4.309,4.318,4.327,4.336,4.345,4.353,4.361,4.368,4.376,4.382,4.389,4.395,4.401,4.406,4.411,4.416,4.421,4.425,4.429,4.432,4.435,4.438];
+const G = 1.2, N = 200, IT = 72, CAD_EXIT = 131, LEN = 20.228, RT = WALL[IT], PC = 4.8e6, MDOT = 9.02;
 const CSTAR = PC * Math.PI * (RT * .0254) ** 2 / MDOT;                                  // m/s, from chamber pressure, throat and mass flow
 const A0 = CSTAR * G * (2 / (G + 1)) ** ((G + 1) / (2 * (G - 1)));                      // stagnation speed of sound
 const areaRatio = M => (2 / (G + 1) * (1 + (G - 1) / 2 * M * M)) ** ((G + 1) / (2 * (G - 1))) / M;
@@ -492,9 +492,9 @@ const at = x => ST[Math.max(0, Math.min(N, Math.round(x * N)))];
 
 const cv = $('#flow'), cx = cv.getContext('2d'), probe = $('#probe');
 const still = matchMedia('(prefers-reduced-motion:reduce)');
-let W, H, K, X0, END, visible = true, running = false;   // K = px per inch, END = right edge in nozzle lengths
+let W, H, K, X0, visible = true, running = false;   // K = px per inch
 const seed = () => Math.random() * 1.84 - .92;
-const parts = Array.from({ length: 210 }, () => ({ x: Math.random() * 1.4, s: seed() }));
+const parts = Array.from({ length: 210 }, () => ({ x: Math.random(), s: seed() }));
 const PX = x => X0 + x * LEN * K, Y = (x, s) => H / 2 + s * WALL[Math.max(0, Math.min(N, Math.round(x * N)))] * K;
 const hue = (M, a) => { const k = Math.min(1, M / 3.2); return `hsla(${262 - k * 8},${55 + k * 35}%,${40 + k * 40}%,${a})`; };
 
@@ -508,9 +508,8 @@ function draw() {
   cx.fill();
   cx.lineWidth = 1.4;
   for (const q of parts) {
-    if (q.x > END) continue;
     const c = at(q.x), len = .01 + c.v * .035;
-    cx.strokeStyle = hue(c.M, q.x > 1 ? Math.max(0, .9 * (END - q.x) / (END - 1)) : 1);   // exhaust just fades out, it is not solved
+    cx.strokeStyle = hue(c.M, 1);
     cx.beginPath();
     for (let j = 0; j <= 6; j++) { const x = Math.max(0, q.x - len * j / 6); cx.lineTo(PX(x), Y(x, q.s)); }
     cx.stroke();
@@ -518,18 +517,20 @@ function draw() {
   cx.strokeStyle = '#eeecf3'; cx.lineWidth = 2;
   for (const s of [-1, 1]) { cx.beginPath(); for (const c of ST) cx.lineTo(PX(c.x), Y(c.x, s)); cx.stroke(); }
   cx.beginPath(); cx.moveTo(PX(0), Y(0, -1)); cx.lineTo(PX(0), Y(0, 1)); cx.stroke();
+  const ex = ST[CAD_EXIT].x; cx.lineWidth = 1; cx.strokeStyle = '#eeecf355'; cx.setLineDash([4, 5]);
+  cx.beginPath(); cx.moveTo(PX(ex), Y(ex, -1)); cx.lineTo(PX(ex), Y(ex, 1)); cx.stroke(); cx.setLineDash([]); cx.lineWidth = 2;
   const c = ST[probe.value];
   cx.strokeStyle = '#d9905f'; cx.beginPath(); cx.moveTo(PX(c.x), Y(c.x, -1)); cx.lineTo(PX(c.x), Y(c.x, 1)); cx.stroke();
 }
 function frame() {
   if (!visible || still.matches) { running = false; return; }
-  for (const q of parts) { q.x += at(q.x).v * .0032 + .0003; if (q.x > END) { q.x = 0; q.s = seed(); } }
+  for (const q of parts) { q.x += at(q.x).v * .0032 + .0003; if (q.x > 1) { q.x = 0; q.s = seed(); } }
   draw(); requestAnimationFrame(frame);
 }
 function start() { if (!running && !still.matches) { running = true; requestAnimationFrame(frame); } }
 function read() {
   const c = ST[probe.value];
-  const i = +probe.value, name = i === 0 ? 'Injector face' : i === IT ? 'Throat' : i === N ? 'Exit' : i > IT ? 'Diverging' : WALL[i] > WALL[0] - .002 ? 'Chamber' : 'Converging';
+  const i = +probe.value, name = i === 0 ? 'Injector face' : i === IT ? 'Throat' : i === CAD_EXIT ? 'Exit' : i > CAD_EXIT ? 'Extended' : i > IT ? 'Diverging' : WALL[i] > WALL[0] - .002 ? 'Chamber' : 'Converging';
   $('#r-st').textContent = `${name}, ${Math.round(c.x * LEN * 25.4)} mm`; $('#r-a').textContent = c.A.toFixed(2); $('#r-m').textContent = c.M.toFixed(2);
   $('#r-v').textContent = `${(Math.round(c.v * A0 / 10) * 10).toLocaleString('en-US')} m/s`;
   $('#r-p').textContent = c.p * PC < 1e6 ? `${Math.round(c.p * PC / 1e3)} kPa` : `${(c.p * PC / 1e6).toFixed(2)} MPa`; $('#r-t').textContent = c.T.toFixed(2);
@@ -538,7 +539,7 @@ function read() {
 }
 function size() {
   const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
-  K = Math.min(H * .9 / (2 * WALL[N]), W * .93 / LEN); X0 = Math.max(10, W * .02); END = Math.max(1.03, (W - X0) / (LEN * K));
+  X0 = Math.max(8, W * .02); K = (W - X0) / LEN;
   cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); draw();
 }
 probe.addEventListener('input', read);
